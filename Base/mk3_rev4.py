@@ -1424,6 +1424,10 @@ COLLAR_CW = COLLAR_TAB_GAP / 2 + r.CHEEK_T       # 7.8: the cheeks' outer faces,
 COLLAR_CLAMP = (-r.COLLAR_D - 14.0, -19.3)       # (x, z) the front clamp screw: 2.3 mm of web over and under its head
 COLLAR_SCREW_L = 16
 COLLAR_END_R = 2.0                               # the round-over on both ends' outside edges
+# The ring's strut end is flush with the cheeks' ends, BOSS_CLR short of the strut's boss, so the web has no notch and
+# the collar stands flat on either end. Rev 3's ring ran 10 mm past the eye toward the strut, which left the cheeks
+# 4.78 mm short of the end: the ring is moved that far forward (away from the pivot), so the eye stays at COLLAR_D.
+COLLAR_BACK = r.COLLAR_W - (r.BODY_BOSS_AT - r.BOSS_CLR)   # 34.78: the ring runs this far past the eye, away from the strut
 
 
 def collar_screw_sites():
@@ -1433,7 +1437,7 @@ def collar_screw_sites():
 
 def _collar():
     d, e, cw = r.COLLAR_D, r.COLLAR_E, COLLAR_CW
-    x0, x1 = -d - r.COLLAR_BACK, -d + r.COLLAR_W - r.COLLAR_BACK
+    x0, x1 = -d - COLLAR_BACK, -d + r.COLLAR_W - COLLAR_BACK
     ro = r.COLLAR_BORE + r.COLLAR_WALL
     re = r.BODY_TAB_W / 2 + 3.5                                          # the eye's radius round the screw
     hull = r._hull([(x0, -ro + 2), (x1, -ro + 2)] + [(-d + re * math.cos(a * math.pi / 18),
@@ -1445,9 +1449,8 @@ def _collar():
     cuts = [cyl(r.COLLAR_BORE, (x0 - 1, 0, 0), (x1 + 1, 0, 0)),
             box(x0 - 1, x1 + 1, -COLLAR_SLIT / 2, COLLAR_SLIT / 2, -e - 20, 0),                 # the slit, all the way down
             box(-d - r.BODY_TAB_W / 2 - 1.2, x1 + 1, -g / 2, g / 2, -e - r.BODY_TAB_W / 2 - 4, -ro + 0.5),   # tab slot
-            # the strut's boss is wider than its tab: the cheeks stop short of it on the strut's side, BOSS_CLR round it
-            box(-d + r.BODY_BOSS_AT - r.BOSS_CLR, x1 + 1, -cw - 1, cw + 1, -e - r.BODY_TAB_W / 2 - 6,
-                -e + r.BODY_BOSS_D / 2 + r.BOSS_CLR + 0.3)]
+            # the eye's round end trimmed flush with the ring's strut end, BOSS_CLR short of the strut's boss
+            box(x1, x1 + 20, -cw - 1, cw + 1, -e - 20, 0)]
     for x, z in collar_screw_sites():
         cuts += [cyl(r.PIN_R, (x, -cw - 1, z), (x, cw + 1, z)),                                 # M4 clearance
                  m.csk_hole(4, (x, -cw, z), (0, 1, 0), 1),                                      # head on -y
