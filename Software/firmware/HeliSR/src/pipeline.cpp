@@ -53,10 +53,33 @@ uint8_t pipeline_report(const JoyLayout *L, uint8_t *out)
 
 void pipeline_params(params_report_t *p, const uint16_t *analog)
 {
-	p->firmware_version = HSR_FIRMWARE_VERSION;
-	memcpy(p->raw_axis_data, raw_axis_data, sizeof(raw_axis_data));
-	for (uint8_t i = 0; i < HSR_MAX_AXES; i++) p->axis_data[i] = axis_out(i);
-	memcpy(p->analog_inputs, analog, sizeof(p->analog_inputs));
-	memcpy(p->analog_inputs_a2a3, analog + 9, sizeof(p->analog_inputs_a2a3));
-	buttons_get(NULL, p->log_button_data, p->phy_button_data, NULL, &p->shift_button_data);
+	pipeline_params_parts((uint8_t *)p, (uint8_t *)p + PIPELINE_PARAMS_HEAD, analog);
 }
+
+// Field by field at the struct's offsets (the AVR and the PC are both little-endian).
+#define HEAD(f)  (head + offsetof(params_report_t, f))
+#define TAIL(f)  (tail + offsetof(params_report_t, f) - PIPELINE_PARAMS_HEAD)
+
+void pipeline_params_parts(uint8_t *head, uint8_t *tail, const uint16_t *analog)
+{
+	const uint16_t version = HSR_FIRMWARE_VERSION;
+	memcpy(HEAD(firmware_version), &version, sizeof(version));
+	memcpy(HEAD(raw_axis_data), raw_axis_data, sizeof(raw_axis_data));
+	for (uint8_t i = 0; i < HSR_MAX_AXES; i++)
+	{
+		analog_data_t v = axis_out(i);
+		memcpy(HEAD(axis_data) + i * sizeof(v), &v, sizeof(v));
+	}
+	memcpy(HEAD(analog_inputs), analog, 9 * sizeof(uint16_t));
+	memcpy(TAIL(analog_inputs_a2a3), analog + 9, 2 * sizeof(uint16_t));
+	buttons_get(NULL, TAIL(log_button_data), HEAD(phy_button_data), NULL, TAIL(shift_button_data));
+}
+
+#undef HEAD
+#undef TAIL
+
+// The pieces' fields must fall on the right side of the split.
+HSR_STATIC_ASSERT(offsetof(params_report_t, phy_button_data) + HSR_MAX_PHYS / 8 <= PIPELINE_PARAMS_HEAD, "params head");
+HSR_STATIC_ASSERT(offsetof(params_report_t, analog_inputs) + 9 * 2 <= PIPELINE_PARAMS_HEAD, "params head");
+HSR_STATIC_ASSERT(offsetof(params_report_t, shift_button_data) >= PIPELINE_PARAMS_HEAD, "params tail");
+HSR_STATIC_ASSERT(offsetof(params_report_t, analog_inputs_a2a3) >= PIPELINE_PARAMS_HEAD, "params tail");

@@ -12,6 +12,7 @@
 #ifndef HELISR_PIPELINE_H
 #define HELISR_PIPELINE_H
 
+#include <stddef.h>
 #include <stdint.h>
 #include "shared/helisr_config.h"
 #include "joy_layout.h"
@@ -29,5 +30,13 @@ uint8_t pipeline_report(const JoyLayout *L, uint8_t *out);
 
 // Live data for the configurator.
 void pipeline_params(params_report_t *p, const uint16_t *analog);
+
+// The same in two pieces, from the same moment: head gets the bytes before
+// log_button_data (versions, axes, readings, the inputs), tail the rest
+// (logical buttons, shifts, A2/A3). The settings channel sends them as its
+// two parts without a whole params_report_t on the stack.
+#define PIPELINE_PARAMS_HEAD   offsetof(params_report_t, log_button_data)
+#define PIPELINE_PARAMS_TAIL   (sizeof(params_report_t) - PIPELINE_PARAMS_HEAD)
+void pipeline_params_parts(uint8_t *head, uint8_t *tail, const uint16_t *analog);
 
 #endif

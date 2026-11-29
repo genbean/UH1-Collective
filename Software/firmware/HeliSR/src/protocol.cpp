@@ -139,14 +139,32 @@ static void __attribute__((noinline)) cmd_info(void)
 	reply(HSR_OK, &info, sizeof(info));
 }
 
+// The live data goes out in two parts, which the app asks for one after the
+// other. Part 0 takes the whole snapshot: its own 60 bytes (the inputs among
+// them) are built straight into the reply, and part 1's 13 (the logical
+// buttons) are kept for the next request, so the app sees each input and its
+// buttons from the same pass. Built in pieces because a whole
+// params_report_t on the stack is more than the board can spare.
+HSR_STATIC_ASSERT(PIPELINE_PARAMS_HEAD == HSR_PACKET_DATA, "live data part 0 is one packet");
+HSR_STATIC_ASSERT(PARAMS_PARTS == 2, "live data in two parts");
+static uint8_t params_tail[PIPELINE_PARAMS_TAIL];
+static uint8_t params_tail_kept;    // taken with part 0 and not sent yet
+
 static void __attribute__((noinline)) cmd_params(uint8_t index)
 {
 	if (index >= PARAMS_PARTS) { reply(HSR_ERR_INDEX, 0, 0); return; }
-	params_report_t p;
-	process_params(&p);
-	uint16_t offset = (uint16_t)index * HSR_PACKET_DATA;
-	uint8_t len = min((uint16_t)HSR_PACKET_DATA, (uint16_t)(sizeof(p) - offset));
-	reply(HSR_OK, (uint8_t *)&p + offset, len);
+	uint8_t *data = &pkt[HSR_PACKET_HEADER];
+	if (index == 0)
+	{
+		process_params_parts(data, params_tail);
+		params_tail_kept = 1;
+		reply(HSR_OK, data, HSR_PACKET_DATA);
+		return;
+	}
+	// part 1 without part 0 before it: a fresh one (the packet holds the unused head)
+	if (!params_tail_kept) process_params_parts(data, params_tail);
+	params_tail_kept = 0;
+	reply(HSR_OK, params_tail, PIPELINE_PARAMS_TAIL);
 }
 
 static void __attribute__((noinline)) cmd_sensor_status(void)

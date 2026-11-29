@@ -744,6 +744,41 @@ static void t_a2_a3_sources()
 	g_trace = trace;
 }
 
+static void t_params_parts()
+{
+	FILE *trace = g_trace;
+	g_trace = NULL;
+	scenario("live data: part 0 is the first 60 bytes, part 1 the logical buttons, every byte written");
+	CHECK_EQ(PIPELINE_PARAMS_HEAD, HSR_PACKET_DATA);
+	CHECK_EQ(PIPELINE_PARAMS_TAIL, 13);
+	CHECK_EQ(offsetof(params_report_t, log_button_data), 60);
+	settings_defaults(&g_config);
+	Sim s;
+	s.begin();
+	for (int i = 0; i < HSR_ANALOG_SOURCES; i++) s.analog[i] = (uint16_t)(100 + 37 * i);
+	s.in(1, true); s.in(3, true);
+	s.step(200);
+	// the same bytes whatever was in the buffers before
+	params_report_t a, b;
+	memset(&a, 0x00, sizeof(a));
+	memset(&b, 0xFF, sizeof(b));
+	pipeline_params(&a, s.analog);
+	pipeline_params(&b, s.analog);
+	CHECK(memcmp(&a, &b, sizeof(a)) == 0);
+	// and the same in two separate pieces
+	uint8_t head[HSR_PACKET_DATA], tail[PIPELINE_PARAMS_TAIL];
+	memset(head, 0x5A, sizeof(head));
+	memset(tail, 0x5A, sizeof(tail));
+	pipeline_params_parts(head, tail, s.analog);
+	CHECK(memcmp(head, &a, sizeof(head)) == 0);
+	CHECK(memcmp(tail, (uint8_t *)&a + HSR_PACKET_DATA, sizeof(tail)) == 0);
+	CHECK_EQ(a.firmware_version, HSR_FIRMWARE_VERSION);
+	CHECK_EQ(a.phy_button_data[0], 0x05);       // IN1 and IN3
+	CHECK_EQ(a.log_button_data[0], 0x05);       // buttons 1 and 3
+	CHECK_EQ(hsr_params_analog(&a, 10), 100 + 37 * 10);
+	g_trace = trace;
+}
+
 void run_sensor_tests()
 {
 	t_sensor_layout();
@@ -762,4 +797,5 @@ void run_sensor_tests()
 	t_sensor_counters();
 	t_sensor_debug_stuck();
 	t_a2_a3_sources();
+	t_params_parts();
 }

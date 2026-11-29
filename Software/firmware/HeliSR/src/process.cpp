@@ -41,7 +41,7 @@ const uint8_t *process_report(void)
 	return report;
 }
 
-void process_params(params_report_t *p)
+void process_params_parts(uint8_t *head, uint8_t *tail)
 {
-	pipeline_params(p, analog);
+	pipeline_params_parts(head, tail, analog);
 }

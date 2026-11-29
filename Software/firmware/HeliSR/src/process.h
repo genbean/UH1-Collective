@@ -21,6 +21,7 @@ void process_run(uint32_t now_ms);
 // The joystick report with its report ID first, laid out per HeliUSB().layout().
 const uint8_t *process_report(void);
 
-void process_params(params_report_t *p);
+// The live data in its two parts, from one moment (pipeline_params_parts).
+void process_params_parts(uint8_t *head, uint8_t *tail);
 
 #endif
