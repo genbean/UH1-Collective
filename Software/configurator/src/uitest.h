@@ -13,8 +13,9 @@ class MainWindow;
 //   HeliSRConfigurator --ui-screenshot <file.png>   (the Board page, with made-up sensor
 //                                                    readings, no device needed)
 //   HeliSRConfigurator --ui-combo-test [rounds] [--ui-combo-shot <file.png>]
-//                                    (the Buttons page's Physical drop-downs opened and
-//                                     picked from, many times; the page saved as a picture)
+//                                    (the Buttons page's Physical and Function drop-downs
+//                                     opened and picked from, many times, and row 17 made a
+//                                     Switch center on IN3; the page saved as a picture)
 // Random settings use only what the HeliSR Rev 4.0 board has.
 namespace UiTest
 {

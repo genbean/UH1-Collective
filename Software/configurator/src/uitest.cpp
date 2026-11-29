@@ -494,10 +494,9 @@ static int comboTest(MainWindow &window, QRandomGenerator &rng, int rounds, cons
         QCoreApplication::sendEvent(cb, &e);
     };
     QComboBox *last = nullptr;
-    for (int n = 0; n < rounds; ++n) {
-        QComboBox *cb = combos[rng.bounded(8)];   // the rows on screen
-        if (cb->isEnabled() == false) continue;
-        // the click: focus moves to this box, then the press opens its list
+    // a click on a box (focus moves there from the last one, the press opens
+    // its list), then Enter on an item: the list closes and the choice lands
+    auto pick = [&](QComboBox *cb, int item) {
         if (last && last != cb) focus(last, QEvent::FocusOut, Qt::MouseFocusReason);
         cb->setFocus(Qt::MouseFocusReason);
         focus(cb, QEvent::FocusIn, Qt::MouseFocusReason);
@@ -505,9 +504,8 @@ static int comboTest(MainWindow &window, QRandomGenerator &rng, int rounds, cons
         cb->showPopup();
         focus(cb, QEvent::FocusOut, Qt::PopupFocusReason);
         settle();
-        // Enter on an item: the list closes and the choice lands
         QAbstractItemView *view = cb->view();
-        view->setCurrentIndex(cb->model()->index(int(rng.bounded(cb->count())), cb->modelColumn()));
+        view->setCurrentIndex(cb->model()->index(item, cb->modelColumn()));
         QKeyEvent enter(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
         QCoreApplication::sendEvent(view, &enter);
         focus(cb, QEvent::FocusIn, Qt::PopupFocusReason);
@@ -517,8 +515,32 @@ static int comboTest(MainWindow &window, QRandomGenerator &rng, int rounds, cons
         rows[rng.bounded(int(rows.size()))]->setButtonState(rng.bounded(2) == 1);
         settle();
         last = cb;
+    };
+    for (int n = 0; n < rounds; ++n) {
+        QComboBox *cb = combos[rng.bounded(8)];   // the rows on screen
+        if (cb->isEnabled()) pick(cb, int(rng.bounded(cb->count())));
     }
     out(QStringLiteral("%1 Physical drop-down picks without a crash").arg(rounds));
+
+    // the Function boxes of the same rows, every function
+    QList<QComboBox *> funcs = window.findChildren<QComboBox *>("comboBox_ButtonFunction");
+    int funcPicks = 0;
+    for (int n = 0; n < rounds && funcs.size() >= 8; ++n) {
+        QComboBox *cb = funcs[rng.bounded(8)];
+        if (cb->isEnabled() == false) continue;
+        pick(cb, int(rng.bounded(cb->count())));
+        funcPicks++;
+    }
+    out(QStringLiteral("%1 Function drop-down picks without a crash").arg(funcPicks));
+
+    // a new row 17 made a Switch center on IN3, as the user guide does it
+    if (combos.size() > 16 && funcs.size() > 16) {
+        pick(combos[16], qMax(0, combos[16]->findText("IN3")));
+        pick(funcs[16], qMax(0, funcs[16]->findText("Switch center")));
+        bool ok = combos[16]->currentText() == "IN3" && funcs[16]->currentText() == "Switch center";
+        out(ok ? "Row 17 set to IN3, Switch center" : "FAIL: row 17 didn't take IN3, Switch center");
+        if (ok == false) return 1;
+    }
     if (shot.isEmpty() == false) {
         // the page with the second row's box chosen, as a picture
         if (last && last != combos[1]) focus(last, QEvent::FocusOut, Qt::MouseFocusReason);
