@@ -660,11 +660,11 @@ CEILING = GEAR_Z[1] + 0.5        # the boss's underside, over the grip's top
 # grip never touches the tube (throttle script). The other two are face seals round the tube: one in the friction
 # collar's top pushes the grip up, and one in a groove in the ceiling pushes it down. Every groove squeezes its ring
 # only lightly. The ceiling's groove is 1.75 mm deep, so its ring stands 0.2 mm proud and is squeezed 11 % at most,
-# when the grip's top meets the ceiling. The collar's is 0.5 mm shallower, so its ring stands 0.7 mm proud and pushes
+# when the grip's top meets the ceiling. The collar's is 0.25 mm shallower, so its ring stands 0.45 mm proud and pushes
 # the grip up harder.
 ORING = (24.0, 2.0)              # ID, cross-section
 ORING_CS = 1.96                  # on the tube
-FACE_GLAND = (14.6, 1.25)        # the collar's groove: outer radius (2.1 mm wide, open to the tube), depth (1.75 until 2026-11-28)
+FACE_GLAND = (14.6, 1.5)        # the collar's groove: outer radius (2.1 mm wide, open to the tube), depth (1.75 until 2026-11-28)
 # The ceiling's O-ring sits in CEILING_GLAND, a plain pocket round the tube, all round, with no thin walls (the body
 # prints on its side). What keeps the ring from spreading out into the lug's path is GRIP_RIM, a thin wall that stands up
 # from the grip's top face into the pocket, between the ring and the lug, over the gear's filled arc (throttle script):
