@@ -1,5 +1,6 @@
 #include "cli.h"
 #include <QCoreApplication>
+#include <QElapsedTimer>
 #include <QEventLoop>
 #include <QFileInfo>
 #include <QThread>
@@ -25,7 +26,7 @@ namespace
 {
 const QStringList COMMANDS = {"--info", "--read", "--write", "--write-defaults", "--params", "--flash",
                               "--flash-new", "--roundtrip", "--save-defaults", "--hex-info", "--sensors",
-                              "--sensor-roundtrip", "--sensor-debug", "--help"};
+                              "--sensor-roundtrip", "--sensor-debug", "--logic", "--help"};
 
 void out(const QString &text)
 {
@@ -190,6 +191,12 @@ public:
     }
 
     int paramsCount() const { return m_paramsCount; }
+    //! fn runs on every live data packet, once it is in DeviceConfig::paramsReport
+    template <typename Fn>
+    QMetaObject::Connection onParams(Fn fn)
+    {
+        return QObject::connect(m_dev, &HidDevice::paramsPacketReceived, &m_context, fn);
+    }
     bool compatible() const { return m_compatible; }
     QStringList names() const { return m_names; }
 
@@ -210,6 +217,196 @@ private:
     int m_sensorStatusCount = 0;
     int m_sensorDebugResult = -1;
 };
+
+// Watches the live data and checks every logical button against its input and
+// its function, as the firmware's buttons.cpp works them: Button normal and
+// Switch center follow their input(s) once the press time is over; the toggle
+// switch types give one pulse per flip in their direction and are off between.
+// Flip the switches while it runs.
+int logicCheck(Session &s, int seconds)
+{
+    if (s.read() == false) {
+        out("Reading the settings failed.");
+        return 1;
+    }
+    const dev_config_t cfg = gEnv.pDeviceConfig->config;
+    auto timerMs = [&](int timer, int otherwise) {
+        switch (timer) {
+        case BUTTON_TIMER_1: return int(cfg.button_timer1_ms);
+        case BUTTON_TIMER_2: return int(cfg.button_timer2_ms);
+        case BUTTON_TIMER_3: return int(cfg.button_timer3_ms);
+        default: return otherwise;
+        }
+    };
+    const int MARGIN = 60;   // USB report period, a firmware pass and the PC's timing
+    int a2b[HSR_MAX_AXES];
+    for (int a = 0; a < HSR_MAX_AXES; ++a) a2b[a] = cfg.axes_to_buttons[a].buttons_cnt;
+    auto inName = [&](int phys) {
+        QString n = HsrBoard::physicalInputName(phys, cfg.pins, a2b);
+        return n.isEmpty() ? QStringLiteral("input %1").arg(phys) : n;
+    };
+
+    // inputs that some shifted button uses: their buttons depend on the shift layer
+    bool shiftedInput[HSR_MAX_PHYS] = {};
+    for (int i = 0; i < HSR_MAX_BUTTONS; ++i) {
+        const button_t &b = cfg.buttons[i];
+        if (b.physical_num >= 0 && b.physical_num < HSR_MAX_PHYS && b.shift_modificator) shiftedInput[b.physical_num] = true;
+    }
+
+    struct Btn {
+        int num, phys, type;
+        bool inv;
+        int delay, press;       // ms
+        QString kind;
+        int inputChanges = 0, buttonChanges = 0, pulses = 0, triggers = 0, problems = 0;
+        int badRun = 0, blips = 0;  // packets in a row that disagree; disagreements of one packet
+        qint64 settleAt = 0;    // the button must match its input from this time on
+        qint64 pulseDue = -1;   // a toggle switch's pulse must have started by then
+        int last = -1;
+    };
+    QVector<Btn> btns;
+    QStringList notChecked;
+    for (int i = 0; i < HSR_MAX_BUTTONS; ++i) {
+        const button_t &b = cfg.buttons[i];
+        if (b.physical_num < 0 || b.physical_num >= HSR_MAX_PHYS || b.is_disabled) continue;
+        QString name;
+        switch (b.type) {
+        case BUTTON_NORMAL: name = "Button normal"; break;
+        case SWITCH_CENTER: name = "Switch center"; break;
+        case TOGGLE_SWITCH: name = "Toggle switch ON/OFF"; break;
+        case TOGGLE_SWITCH_ON: name = "Toggle switch ON"; break;
+        case TOGGLE_SWITCH_OFF: name = "Toggle switch OFF"; break;
+        default: break;
+        }
+        QString what = QStringLiteral("button %1 (%2)").arg(i + 1).arg(inName(b.physical_num));
+        if (name.isEmpty()) { notChecked << what + QStringLiteral(": function %1").arg(b.type); continue; }
+        if (b.shift_modificator || shiftedInput[b.physical_num]) { notChecked << what + ": works with shifts"; continue; }
+        Btn x;
+        x.num = i;
+        x.phys = b.physical_num;
+        x.type = b.type;
+        x.inv = b.is_inverted;
+        x.delay = timerMs(b.delay_timer, 0);
+        int press = timerMs(b.press_timer, 100);
+        x.press = press == 0 ? 100 : press;
+        x.kind = name;
+        btns << x;
+    }
+    if (btns.isEmpty()) {
+        out("No logical buttons with a switch or normal function to check.");
+        return 1;
+    }
+
+    auto bit = [](const uint8_t *data, int i) { return (data[i / 8] >> (i % 8)) & 1; };
+    QElapsedTimer clock;
+    clock.start();
+    params_report_t prev{};
+    bool havePrev = false;
+    int packets = 0;
+    QStringList problems;
+    auto problem = [&](Btn &x, const QString &text) {
+        x.problems++;
+        if (x.problems <= 5) {
+            QString line = QStringLiteral("%1 s  button %2 (%3, %4): %5")
+                               .arg(clock.elapsed() / 1000.0, 6, 'f', 2).arg(x.num + 1)
+                               .arg(inName(x.phys)).arg(x.kind).arg(text);
+            problems << line;
+            out("  PROBLEM " + line);
+        }
+    };
+
+    QMetaObject::Connection watch = s.onParams([&] {
+        const params_report_t p = gEnv.pDeviceConfig->paramsReport;
+        const qint64 now = clock.elapsed();
+        packets++;
+        for (Btn &x : btns) {
+            int in = bit(p.phy_button_data, x.phys);
+            int next = x.phys + 1 < HSR_MAX_PHYS ? bit(p.phy_button_data, x.phys + 1) : 0;
+            int state = bit(p.log_button_data, x.num) ^ x.inv;     // before the button's inversion
+            int inWas = havePrev ? bit(prev.phy_button_data, x.phys) : in;
+            int nextWas = havePrev && x.phys + 1 < HSR_MAX_PHYS ? bit(prev.phy_button_data, x.phys + 1) : next;
+            bool rose = x.last == 0 && state == 1;
+            if (x.last >= 0 && state != x.last) x.buttonChanges++;
+            x.last = state;
+            if (havePrev == false) {
+                x.settleAt = now + x.delay + x.press + MARGIN;
+                continue;
+            }
+
+            if (x.type == BUTTON_NORMAL || x.type == SWITCH_CENTER) {
+                bool changed = in != inWas || (x.type == SWITCH_CENTER && next != nextWas);
+                if (changed) {
+                    x.inputChanges++;
+                    x.settleAt = now + x.delay + x.press + MARGIN;
+                }
+                // The live data's inputs (part 0) and logical buttons (part 1) are
+                // read in two requests, a few ms apart: a flip between them shows
+                // in one packet only. Two packets in a row is a real disagreement.
+                int want = x.type == SWITCH_CENTER ? (!in && !next) : in;
+                if (now >= x.settleAt && state != want) {
+                    if (++x.badRun == 2) {
+                        problem(x, QStringLiteral("is %1 but should be %2").arg(state ? "on" : "off").arg(want ? "on" : "off"));
+                    }
+                } else {
+                    if (x.badRun == 1) x.blips++;
+                    x.badRun = 0;
+                }
+                continue;
+            }
+
+            // toggle switch types
+            if (in != inWas) x.inputChanges++;
+            bool trigger = x.type == TOGGLE_SWITCH ? in != inWas : x.type == TOGGLE_SWITCH_ON ? in > inWas : in < inWas;
+            if (rose) {
+                x.pulses++;
+                if (x.pulseDue < 0 && now >= x.settleAt) problem(x, "pulsed with no flip in its direction");
+                x.pulseDue = -1;
+            }
+            if (trigger) {
+                x.triggers++;
+                // a flip during a pulse that's still on runs into it, as in the firmware
+                if (state == 0 && x.pulseDue < 0) x.pulseDue = now + x.delay + MARGIN;
+                x.settleAt = now + x.delay + x.press + MARGIN;
+            }
+            if (x.pulseDue >= 0 && now > x.pulseDue && state == 0) {
+                problem(x, "gave no pulse for a flip");
+                x.pulseDue = -1;
+            }
+            if (now >= x.settleAt && state != 0) {
+                problem(x, "stays on after its pulse");
+                x.settleAt = now + 1000;
+            }
+        }
+        prev = p;
+        havePrev = true;
+    });
+
+    out(QStringLiteral("Watching %1 logical buttons for %2 s: flip every switch and press every button.")
+            .arg(btns.size()).arg(seconds));
+    waitUntil([] { return false; }, seconds * 1000);
+    QObject::disconnect(watch);
+
+    out(QStringLiteral("\n%1 live data packets in %2 s").arg(packets).arg(seconds));
+    QStringList idle;
+    for (const Btn &x : btns) {
+        QString line = QStringLiteral("  button %1  %2  %3").arg(x.num + 1, 2).arg(inName(x.phys), -5).arg(x.kind, -20);
+        if (x.inputChanges == 0) {
+            idle << QStringLiteral("%1").arg(x.num + 1);
+            line += "  input never changed: not tested";
+        } else if (x.type == BUTTON_NORMAL || x.type == SWITCH_CENTER) {
+            line += QStringLiteral("  input changed %1x, button changed %2x").arg(x.inputChanges).arg(x.buttonChanges);
+            if (x.blips) line += QStringLiteral(", %1 one-packet blip(s)").arg(x.blips);
+        } else {
+            line += QStringLiteral("  %1 flips in its direction, %2 pulses").arg(x.triggers).arg(x.pulses);
+        }
+        line += x.problems ? QStringLiteral("  %1 PROBLEM(S)").arg(x.problems) : (x.inputChanges ? "  OK" : "");
+        out(line);
+    }
+    for (const QString &n : notChecked) out("  not checked: " + n);
+    out(problems.isEmpty() ? "No problems." : QStringLiteral("%1 problem(s).").arg(problems.size()));
+    if (idle.isEmpty() == false) out("Not tested (their input never changed): buttons " + idle.join(", "));
+    return problems.isEmpty() ? 0 : 1;
+}
 
 void printInfo(const QStringList &names)
 {
@@ -415,6 +612,7 @@ int Cli::run(const QStringList &args)
         out("  --info | --read <file.cfg> | --write <file.cfg> | --write-defaults | --params [s]");
         out("  --flash <file.hex> | --flash-new <file.hex> [--port COMx] [--board 4.0] | --roundtrip   [--device <n>]");
         out("  --sensors [s] | --sensor-roundtrip | --sensor-debug [1-4] [--clear]");
+        out("  --logic [s]   watch the logical buttons against their inputs while you flip the switches");
         out("  --save-defaults <file.cfg> | --hex-info <file.hex>   (no device needed)");
         out("--flash checks which board the file is for, and refuses firmware for another board. --board 4.0 says");
         out("the Pro Micro is on a HeliSR Rev 4.0 board, when the file doesn't say or the device's firmware says another.");
@@ -511,6 +709,9 @@ int Cli::run(const QStringList &args)
     }
     if (args.contains("--roundtrip")) {
         return roundtrip(s);
+    }
+    if (args.contains("--logic")) {
+        return logicCheck(s, qMax(5, value("--logic").toInt()));
     }
     if (args.contains("--sensors") || args.contains("--sensor-roundtrip") || args.contains("--sensor-debug")) {
         if (gEnv.pDeviceConfig->info.board_id != HSR_BOARD_ID) {
