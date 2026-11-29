@@ -332,14 +332,14 @@ The list for the whole collective, with part numbers and prices for the board, h
 | 25 × 23 mm carbon tube, **500 mm** | 1 | The MkIII base's tube ([`../Base`](../Base)). Use it whole, uncut, and drill a 5.2 mm hole through its **front wall only**, 10 mm below its top end, for the set screw's tip |
 | Screws and nuts | | See [Screws](#screws) |
 | O-ring, 24 mm ID × 2 mm (28 mm OD), nitrile (FOCMKEAS, [Amazon B0BWWBTL4N](https://www.amazon.com/dp/B0BWWBTL4N), 50 for $6.89) | 4 | Two in the grip's bore, one in the friction collar, one in the ceiling's groove. See [The grip floats on O-rings](#the-grip-floats-on-o-rings) |
-| Bivar SRS-4-4MM spacers (Mouser 749-SRS-4-4MM) | 4 | Between the rear wall and the HeliSR board |
+| Bivar SRS-4-4MM spacers (Digi-Key SRS-4-4MM-ND) | 4 | Between the rear wall and the HeliSR board |
 | Pen spring, up to 4 mm across | 1 | The trigger return (cut to about 13 mm) |
 | AS5600 sensor board ([`../PCB/AS5600`](../PCB/AS5600/README.md)) and a 1:N JST SR jumper (A04SR04SR30K152B) | 1 | The throttle's; a 6 × 2.5 mm diametric magnet (Radial Magnets 9049) goes in the shaft's cap |
-| APEM 639H/2 toggle, ON-OFF-ON (Mouser 642-639H2) | 2 | LDG LT EXT / RETR and SL ON / STOW (IN3–IN6) |
-| APEM 637H/2 toggle, (ON)-OFF-(ON) (Mouser 642-637H2) | 1 | GOV RPM INCR / DECR (IN1, IN2) |
-| APEM 636H/2 toggle, ON-ON (Mouser 642-636H2) | 1 | LDG LT ON (IN7) |
-| Same Sky PB4-M-BK-D-67 push button (Mouser 179-PB4-M-BK-D-67) | 1 | STOP REL (IN8) |
-| TE 1825910-6 tact switch, 6 × 6 mm (Mouser 650-1825910-6) | 1 | Starter trigger (IN14) |
+| APEM 639H/2 toggle, ON-OFF-ON (Digi-Key 679-1223-ND) | 2 | LDG LT EXT / RETR and SL ON / STOW (IN3–IN6) |
+| APEM 637H/2 toggle, (ON)-OFF-(ON) (Digi-Key 679-1219-ND) | 1 | GOV RPM INCR / DECR (IN1, IN2) |
+| APEM 636H/2 toggle, ON-ON (Digi-Key 679-1217-ND) | 1 | LDG LT ON (IN7) |
+| Same Sky PB4-M-BK-D-67 push button (Digi-Key 2223-PB4-M-BK-D-67-ND) | 1 | STOP REL (IN8) |
+| TE 1825910-6 tact switch, 6 × 6 mm (Digi-Key 450-1650-ND) | 1 | Starter trigger (IN14) |
 | ALPS RKJXM1015004 8-way stick switch (Mouser 688-RKJXM1015004) | 1 | SEARCH CONT hat (IN9–IN12, centre push IN15) |
 | SearchHat Rev 1.0 board, JST SM06B-SRSS-TB and a 6-pin JST SH lead | 1 | [`../PCB/SearchHat`](../PCB/SearchHat/README.md); see [`Hat/README.md`](Hat/README.md) |
 | HeliSR Rev 4.0 board with its Pro Micro and JST cables | 1 | [`../PCB/HeliSR`](../PCB/HeliSR/README.md); the throttle's sensor board goes on AX4 (J14) |
