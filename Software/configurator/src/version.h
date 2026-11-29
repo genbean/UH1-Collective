@@ -3,7 +3,7 @@
 
 // HeliSR Configurator's own version (forked from FreeJoyConfiguratorQt 1.7.3b0)
 #define MAJOR_VERSION 1
-#define MINOR_VERSION 0
+#define MINOR_VERSION 1
 #define PATCH_VERSION 0
 
 #define PROJECT_URL "https://github.com/genbean/UH1-Collective"

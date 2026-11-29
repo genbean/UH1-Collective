@@ -34,7 +34,7 @@
 
 /* ------------------------------------------------------------- versions -- */
 
-#define HSR_FIRMWARE_VERSION      0x0100   // 1.0.0, shown in the configurator
+#define HSR_FIRMWARE_VERSION      0x0101   // 1.0.1 (major << 8 | minor << 4 | patch), shown in the configurator
 #define HSR_CONFIG_VERSION        2        // bump whenever dev_config_t or its defaults change
 
 /* ---------------------------------------------------------------- boards -- */

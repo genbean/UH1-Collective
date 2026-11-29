@@ -42,7 +42,7 @@ The app looks for the firmware and avrdude at exactly these paths next to itself
 
 ## Release checklist
 
-1. **Versions.** `configurator\src\version.h` (the app); `HSR_FIRMWARE_VERSION` in `firmware\HeliSR\src\shared\helisr_config.h` (the firmware); `HSR_CONFIG_VERSION` there too whenever the settings layout or the defaults change; `HSR_PROTOCOL_VERSION` in `helisr_protocol.h` whenever the USB commands change.
+1. **Versions.** `configurator\src\version.h` (the app); `HSR_FIRMWARE_VERSION` in `firmware\HeliSR\src\shared\helisr_config.h` (the firmware); `HSR_CONFIG_VERSION` there too whenever the settings layout or the defaults change; `HSR_PROTOCOL_VERSION` in `helisr_protocol.h` whenever the USB commands change. Patch for fixes, minor for features (see `..\CHANGELOG.md`, and add the release's entry there).
 2. **Tests.** `firmware\test\host\run-host-tests.ps1`; `HeliSRConfigurator --ui-test 200` and `--ui-test-file` on the example profiles; with a board connected, `--roundtrip` and `--ui-device-test`. If the factory settings changed, remake the example profiles (see `..\docs\development.md`).
 3. **Build.** `.\build-release.ps1`.
 4. **Try the installer**, from PowerShell, with a board connected:
