@@ -55,7 +55,7 @@ GRIP_OD = 37.1                          # the MkII knurl's tips (r 18.55); the c
 GRIP_END_R = 2.5
 GRIP_BAND = 3.5
 BACKLASH = 0.1                          # taken off each tooth's thickness at the pitch circle
-FRICTION = dict(od=37.0, h=12.0, bore=25.3, gap=0.2, slot=1.5, edge_r=1.0)   # its O-ring groove is huey_head's FACE_GLAND
+FRICTION = dict(od=37.0, h=12.0, bore=25.3, gap=0.2, slot=1.5, edge_r=2.0)   # its O-ring groove is huey_head's FACE_GLAND
 
 
 def cyl(r, z0, z1, x=h.TX, y=h.TY):

@@ -267,7 +267,7 @@ Each pillow block also has a 45° gusset at its front corners, 8 mm along each w
 
 Pads on the socket boss land on two pillars at 0°, and the gas strut runs from a clevis on the frame to a collar on the tube. Each pillar runs on into its pillow block.
 
-**The strut collar** is split along the bottom, with nothing on top. The split runs from the bore straight down between the cheeks that hold the strut's tab, so the cheeks are the clamp's jaws. Two M4 × 16 countersunk screws close them: the strut's own screw through its eye, and a second 14 mm in front of it, through the web under the bore. The heads are on the left (−y), the side on show, and the nuts in hex pockets on the right (+y).
+**The strut collar** is split along the bottom, with nothing on top. The split runs from the bore straight down between the cheeks that hold the strut's tab, so the cheeks are the clamp's jaws. Two M4 × 16 countersunk screws close them: the strut's own screw through its eye, and a second 14 mm in front of it, through the web under the bore. The heads are on the left (−y), the side on show, and the nuts in hex pockets on the right (+y). Both ends of the ring are rounded over 2 mm on the outside.
 
 ![The strut collar from the left and the right](renders/rev4_strut_collar.png)
 

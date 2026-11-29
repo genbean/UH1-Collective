@@ -1423,6 +1423,7 @@ COLLAR_TAB_GAP = r.BODY_TAB_T + 0.3 + 1.35       # 5.6
 COLLAR_CW = COLLAR_TAB_GAP / 2 + r.CHEEK_T       # 7.8: the cheeks' outer faces, +-y
 COLLAR_CLAMP = (-r.COLLAR_D - 14.0, -19.3)       # (x, z) the front clamp screw: 2.3 mm of web over and under its head
 COLLAR_SCREW_L = 16
+COLLAR_END_R = 2.0                               # the round-over on both ends' outside edges
 
 
 def collar_screw_sites():
@@ -1437,7 +1438,9 @@ def _collar():
     re = r.BODY_TAB_W / 2 + 3.5                                          # the eye's radius round the screw
     hull = r._hull([(x0, -ro + 2), (x1, -ro + 2)] + [(-d + re * math.cos(a * math.pi / 18),
                                                       -e + re * math.sin(a * math.pi / 18)) for a in range(36)])
-    c = fuse(cyl(ro, (x0, 0, 0), (x1, 0, 0)), gusset_xz(hull, -cw, cw))
+    ring = cyl(ro, (x0, 0, 0), (x1, 0, 0))
+    ring = ring.fillet(COLLAR_END_R, [k for k in ring.Edges() if k.geomType() == "CIRCLE"])     # both ends' outside edges rounded over, before the bore
+    c = fuse(ring, gusset_xz(hull, -cw, cw))
     g = COLLAR_TAB_GAP
     cuts = [cyl(r.COLLAR_BORE, (x0 - 1, 0, 0), (x1 + 1, 0, 0)),
             box(x0 - 1, x1 + 1, -COLLAR_SLIT / 2, COLLAR_SLIT / 2, -e - 20, 0),                 # the slit, all the way down
