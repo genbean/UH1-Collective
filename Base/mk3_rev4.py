@@ -1440,24 +1440,75 @@ def _collar():
     x0, x1 = -d - COLLAR_BACK, -d + r.COLLAR_W - COLLAR_BACK
     ro = r.COLLAR_BORE + r.COLLAR_WALL
     re = r.BODY_TAB_W / 2 + 3.5                                          # the eye's radius round the screw
-    hull = r._hull([(x0, -ro + 2), (x1, -ro + 2)] + [(-d + re * math.cos(a * math.pi / 18),
-                                                      -e + re * math.sin(a * math.pi / 18)) for a in range(36)])
-    ring = cyl(ro, (x0, 0, 0), (x1, 0, 0))
-    ring = ring.fillet(COLLAR_END_R, [k for k in ring.Edges() if k.geomType() == "CIRCLE"])     # both ends' outside edges rounded over, before the bore
-    c = fuse(ring, gusset_xz(hull, -cw, cw))
+    R = COLLAR_END_R
+    zc = -math.sqrt((ro + R) ** 2 - (cw + R) ** 2)                      # the gussets' centres: (+-(cw + R), zc)
+    t = (ro / (ro + R) * (cw + R), ro / (ro + R) * zc)                  # where they meet the ring
+    # The ring, the gussets and the cheeks are one section: the ring with the cheeks' outer faces run down from it, the
+    # corners where they meet the ring filleted R (the gussets). Extruded the collar's length, its ends rounded over R
+    # all round the ring and the gussets (the cheeks' corners at the strut end chamfered, as the rest), so the end round
+    # runs on round the gussets without a step. Then everything outside the ring below the web's outline (side view)
+    # is cut away: the slope starts R in from the front end, past the ring's round-over, just over the gussets' tops.
+    am = (math.atan2(t[1] - zc, t[0] - cw - R) + math.pi) / 2
+    fm = (cw + R + R * math.cos(am), zc + R * math.sin(am))             # a point midway round each gusset
+    c = (cq.Workplane("YZ", origin=(x0, 0, 0)).moveTo(cw, -60).lineTo(cw, zc).threePointArc(fm, t)
+         .threePointArc((0, ro), (-t[0], t[1])).threePointArc((-fm[0], fm[1]), (-cw, zc)).lineTo(-cw, -60).close()
+         .extrude(x1 - x0).val())
+    end_edges = lambda s, sx, kind: [k for f in s.Faces() if f.geomType() == "PLANE" and abs(f.normalAt().x - sx) < 1e-6
+                                     for k in f.Edges() if k.geomType() == kind]
+    c = c.chamfer(r.CHAMFERS[0], None, [k for k in end_edges(c, 1, "LINE") if k.Center().z > -59])     # cheeks' corners
+    c = c.fillet(R, end_edges(c, 1, "CIRCLE") + end_edges(c, -1, "CIRCLE"))
+    zs = t[1] + 0.3                                                     # the outline's start, just over the gussets
+    outline = r._hull([(x0 + R, zs), (x0 + R, 20.0), (x1 + 10, 20.0)] + [(-d + re * math.cos(a * math.pi / 18),
+                                                                         -e + re * math.sin(a * math.pi / 18)) for a in range(36)])
+    under = (box(x0 - 5, x1 + 5, -cw - R - 5, cw + R + 5, -70, zs).cut(gusset_xz(outline, -cw - R - 6, cw + R + 6))
+             .cut(cyl(ro, (x0 - 6, 0, 0), (x1 + 6, 0, 0))))
+    c = c.cut(under)
+    # the cheeks' bottom edges (the underside and the eye's end) chamfered as the rest, below the gussets: OCC's
+    # chamfer runs on round the gussets and the ring (the edges are tangent to theirs), so cut with wedges instead
+    c = c.cut(_collar_bottom_chamfers(outline, cw, zc, x1))
     g = COLLAR_TAB_GAP
     cuts = [cyl(r.COLLAR_BORE, (x0 - 1, 0, 0), (x1 + 1, 0, 0)),
             box(x0 - 1, x1 + 1, -COLLAR_SLIT / 2, COLLAR_SLIT / 2, -e - 20, 0),                 # the slit, all the way down
-            box(-d - r.BODY_TAB_W / 2 - 1.2, x1 + 1, -g / 2, g / 2, -e - r.BODY_TAB_W / 2 - 4, -ro + 0.5),   # tab slot
-            # the eye's round end trimmed flush with the ring's strut end, BOSS_CLR short of the strut's boss
-            box(x1, x1 + 20, -cw - 1, cw + 1, -e - 20, 0)]
+            box(-d - r.BODY_TAB_W / 2 - 1.2, x1 + 1, -g / 2, g / 2, -e - r.BODY_TAB_W / 2 - 4, -ro + 0.5)]   # tab slot
     for x, z in collar_screw_sites():
         cuts += [cyl(r.PIN_R, (x, -cw - 1, z), (x, cw + 1, z)),                                 # M4 clearance
                  m.csk_hole(4, (x, -cw, z), (0, 1, 0), 1),                                      # head on -y
                  hexprism(7.2, (x, cw - 2.5, z), (x, cw + 1, z))]                               # nut 2.5 deep on +y
     for k in cuts:
         c = c.cut(k)
-    return c.clean()
+    cc = c.clean()                                    # clean() can break the rounded web's faces: keep it only if valid
+    c = cc if cc.isValid() else c
+    return c if c.isValid() else c.fix()
+
+
+def _collar_bottom_chamfers(outline, cw, zc, x1, ch=None):
+    """wedges along the outline's lower edge on both cheek faces, ch (the shared chamfer) each way from the corner,
+    below the gussets (z < zc) and short of the strut end's corner chamfers"""
+    ch = r.CHAMFERS[0] if ch is None else ch
+    pts = list(outline)
+    cx = sum(p[0] for p in pts) / len(pts)
+    cz = sum(p[1] for p in pts) / len(pts)
+    o, ext = 0.3, 0.3                                                   # overcut past the faces, and along each segment
+    out = []
+    for (px, pz), (qx, qz) in zip(pts, pts[1:] + pts[:1]):
+        if pz > 10 or qz > 10:                                          # the outline's top: no edge there
+            continue
+        L = math.hypot(qx - px, qz - pz)
+        if L < 1e-6:
+            continue
+        ux, uz = (qx - px) / L, (qz - pz) / L
+        nx, nz = -uz, ux
+        if nx * (cx - px) + nz * (cz - pz) < 0:
+            nx, nz = -nx, -nz                                           # into the web
+        for sgn in (-1, 1):
+            tri = [(ch + o, o), (-o, -ch - o), (-o, o)]                 # (along n, along y outward) from the corner
+            def at(a, w, along):
+                return cq.Vector(px + ux * along + nx * a, sgn * (cw + w), pz + uz * along + nz * a)
+            w0 = cq.Wire.makePolygon([at(a, w, -ext) for a, w in tri], close=True)
+            w1 = cq.Wire.makePolygon([at(a, w, L + ext) for a, w in tri], close=True)
+            out.append(cq.Solid.makeLoft([w0, w1]))
+    wedges = fuse(*out)
+    return wedges.intersect(box(-1000, x1 - 0.01, -cw - 5, cw + 5, -100, zc - 0.01))
 
 
 def strut_collar(theta=0.0):
