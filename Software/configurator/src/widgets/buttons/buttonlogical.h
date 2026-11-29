@@ -54,6 +54,7 @@ protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
 
 private:
+    void setPhysHighlight(bool on);
     Ui::ButtonLogical *ui;
     int m_functionPrevType;
     bool m_currentState;

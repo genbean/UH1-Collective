@@ -179,23 +179,38 @@ button_type_t ButtonLogical::currentButtonType()
 }
 
 
+// The box a pressed button will go to, in blue. Done with the palette: giving
+// the combo box a style sheet of its own and taking it away again swaps the
+// style its drop-down list was built with, and the next opening of the list
+// used the deleted one and crashed the app.
+void ButtonLogical::setPhysHighlight(bool on)
+{
+    QComboBox *cb = ui->comboBox_PhysicalInput;
+    if (on) {
+        QPalette pal = cb->palette();
+        pal.setColor(QPalette::Button, QColor(0, 120, 215));
+        pal.setColor(QPalette::ButtonText, Qt::white);
+        cb->setPalette(pal);
+    } else {
+        cb->setPalette(QPalette());     // back to the page's colours
+    }
+}
+
 bool ButtonLogical::eventFilter(QObject *obj, QEvent *event)
 {
     Q_UNUSED(obj)
     if (m_autoPhysButEnabled) {
-        // Opening and closing the drop-down moves focus to its popup and back.
-        // Restyling the combo box then (inside showPopup) swaps its item
-        // delegate while the popup is being laid out and crashes the app, so
-        // the highlight stays as it is while the list is open.
+        // Opening and closing the drop-down moves focus to its popup and back:
+        // the box stays the one a pressed button goes to while its list is open.
         if ((event->type() == QEvent::FocusIn || event->type() == QEvent::FocusOut)
                 && static_cast<QFocusEvent *>(event)->reason() == Qt::PopupFocusReason) {
             return false;
         }
         if (event->type() == QEvent::FocusIn) {
-            ui->comboBox_PhysicalInput->setStyleSheet("background-color: rgba(0, 120, 215, 200); color: rgb(255, 255, 255)");
+            setPhysHighlight(true);
             m_currentFocus = m_buttonIndex;
         } else if (event->type() == QEvent::FocusOut){
-            ui->comboBox_PhysicalInput->setStyleSheet("");
+            setPhysHighlight(false);
             m_currentFocus = -1;
         }
     }

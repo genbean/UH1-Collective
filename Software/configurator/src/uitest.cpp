@@ -1,8 +1,13 @@
 #include "uitest.h"
 #include <QCoreApplication>
+#include <QAbstractItemView>
+#include <QCheckBox>
+#include <QComboBox>
 #include <QElapsedTimer>
 #include <QFileInfo>
+#include <QFocusEvent>
 #include <QGroupBox>
+#include <QKeyEvent>
 #include <QPushButton>
 #include <QTabWidget>
 #include <QRandomGenerator>
@@ -14,6 +19,7 @@
 #include "deviceconfig.h"
 #include "global.h"
 #include "boardconfig.h"
+#include "buttonlogical.h"
 #include "configtofile.h"
 #include "helisrboard.h"
 #include "mainwindow.h"
@@ -461,10 +467,77 @@ static int screenshot(MainWindow &window, const QString &file)
     return ok ? 0 : 1;
 }
 
+// The Buttons page's Physical drop-downs used the way a person does, many times:
+// click a row's box (its focus moves there from the last one), the list opens,
+// an item is picked with Enter and the list closes, while live data lights rows.
+// Focus events are sent as well as asked for, so the test is the same when the
+// window isn't the active one.
+static int comboTest(MainWindow &window, QRandomGenerator &rng, int rounds, const QString &shot)
+{
+    QTabWidget *tabs = window.findChild<QTabWidget *>("tabWidget");
+    QWidget *page = window.findChild<QWidget *>("tab_ButtonConfig");
+    if (tabs && page) tabs->setCurrentWidget(page);
+    if (QCheckBox *autoSet = window.findChild<QCheckBox *>("checkBox_AutoPhysBut")) autoSet->setChecked(true);
+    window.resize(1500, 820);
+    window.show();
+    window.activateWindow();
+    settle();
+
+    QList<QComboBox *> combos = window.findChildren<QComboBox *>("comboBox_PhysicalInput");
+    QList<ButtonLogical *> rows = window.findChildren<ButtonLogical *>();
+    if (combos.size() < 8 || rows.isEmpty() || combos[0]->count() < 2) {
+        out("FAIL: the Buttons page has no Physical drop-downs to use");
+        return 1;
+    }
+    auto focus = [](QComboBox *cb, QEvent::Type type, Qt::FocusReason reason) {
+        QFocusEvent e(type, reason);
+        QCoreApplication::sendEvent(cb, &e);
+    };
+    QComboBox *last = nullptr;
+    for (int n = 0; n < rounds; ++n) {
+        QComboBox *cb = combos[rng.bounded(8)];   // the rows on screen
+        if (cb->isEnabled() == false) continue;
+        // the click: focus moves to this box, then the press opens its list
+        if (last && last != cb) focus(last, QEvent::FocusOut, Qt::MouseFocusReason);
+        cb->setFocus(Qt::MouseFocusReason);
+        focus(cb, QEvent::FocusIn, Qt::MouseFocusReason);
+        settle();
+        cb->showPopup();
+        focus(cb, QEvent::FocusOut, Qt::PopupFocusReason);
+        settle();
+        // Enter on an item: the list closes and the choice lands
+        QAbstractItemView *view = cb->view();
+        view->setCurrentIndex(cb->model()->index(int(rng.bounded(cb->count())), cb->modelColumn()));
+        QKeyEvent enter(QEvent::KeyPress, Qt::Key_Return, Qt::NoModifier);
+        QCoreApplication::sendEvent(view, &enter);
+        focus(cb, QEvent::FocusIn, Qt::PopupFocusReason);
+        settle();
+        if (view->isVisible()) cb->hidePopup();
+        // live data: a row lights up or goes dark
+        rows[rng.bounded(int(rows.size()))]->setButtonState(rng.bounded(2) == 1);
+        settle();
+        last = cb;
+    }
+    out(QStringLiteral("%1 Physical drop-down picks without a crash").arg(rounds));
+    if (shot.isEmpty() == false) {
+        // the page with the second row's box chosen, as a picture
+        if (last && last != combos[1]) focus(last, QEvent::FocusOut, Qt::MouseFocusReason);
+        combos[1]->setFocus(Qt::MouseFocusReason);
+        focus(combos[1], QEvent::FocusIn, Qt::MouseFocusReason);
+        settle();
+        QThread::msleep(200);
+        settle();
+        bool ok = window.grab().save(shot);
+        out(ok ? "Saved " + shot : "FAIL: couldn't save " + shot);
+        if (ok == false) return 1;
+    }
+    return 0;
+}
+
 bool UiTest::isUiTestCommand(const QStringList &args)
 {
     return args.contains("--ui-test") || args.contains("--ui-device-test") || args.contains("--ui-test-file")
-           || args.contains("--ui-screenshot");
+           || args.contains("--ui-screenshot") || args.contains("--ui-combo-test");
 }
 
 int UiTest::run(MainWindow &window, const QStringList &args)
@@ -496,6 +569,12 @@ int UiTest::run(MainWindow &window, const QStringList &args)
     int shot = args.indexOf("--ui-screenshot");
     if (shot >= 0) {
         return shot + 1 < args.size() ? screenshot(window, args[shot + 1]) : 2;
+    }
+    int combo = args.indexOf("--ui-combo-test");
+    if (combo >= 0) {
+        int rounds = combo + 1 < args.size() ? args[combo + 1].toInt() : 0;
+        int s = args.indexOf("--ui-combo-shot");
+        return comboTest(window, rng, rounds > 0 ? rounds : 300, s >= 0 && s + 1 < args.size() ? args[s + 1] : QString());
     }
     // profiles: every file named after --ui-test-file, until the next option
     int f = args.indexOf("--ui-test-file");
