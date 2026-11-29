@@ -659,11 +659,12 @@ CEILING = GEAR_Z[1] + 0.5        # the boss's underside, over the grip's top
 # 25 mm tube, which thins its section to about ORING_CS. Two ride in grooves in the grip's bore as its bearings, so the
 # grip never touches the tube (throttle script). The other two are face seals round the tube: one in the friction
 # collar's top pushes the grip up, and one in a groove in the ceiling pushes it down. Every groove squeezes its ring
-# only lightly. The face grooves are FACE_GLAND deep, so the ring stands 0.2 mm proud and is squeezed 11 % at most,
-# when the grip's top meets the ceiling.
+# only lightly. The ceiling's groove is 1.75 mm deep, so its ring stands 0.2 mm proud and is squeezed 11 % at most,
+# when the grip's top meets the ceiling. The collar's is 0.5 mm shallower, so its ring stands 0.7 mm proud and pushes
+# the grip up harder.
 ORING = (24.0, 2.0)              # ID, cross-section
 ORING_CS = 1.96                  # on the tube
-FACE_GLAND = (14.6, 1.75)        # the collar's groove: outer radius (2.1 mm wide, open to the tube: at 11 % the ring spreads to ~2.05), depth
+FACE_GLAND = (14.6, 1.25)        # the collar's groove: outer radius (2.1 mm wide, open to the tube), depth (1.75 until 2026-11-28)
 # The ceiling's O-ring sits in CEILING_GLAND, a plain pocket round the tube, all round, with no thin walls (the body
 # prints on its side). What keeps the ring from spreading out into the lug's path is GRIP_RIM, a thin wall that stands up
 # from the grip's top face into the pocket, between the ring and the lug, over the gear's filled arc (throttle script):
@@ -994,7 +995,19 @@ def body_r5():
     """Head frame: the one-piece head: the box, the neck block's solid with the friction knob, and the trigger mount,
     then the neck block's cuts (neck and tube bores, gear pocket, AS5600 seat, set screw) and the
     starter's leads."""
-    return (tilt(body()) + neck_solid() + trigger_mount()) - neck_cuts() - lead_path()
+    return (tilt(body()) + neck_solid() + trigger_mount()) - neck_cuts() - lead_path() - column_cut()
+
+
+# The column over the tube's end is cut off level with the box (not square to the tube), COLUMN_CUT_BELOW under the
+# tube's highest point (its front edge), so the carbon just shows: room for pliers to push the USB plug into the Pro
+# Micro. The lip the tube stops on is left on the back half.
+COLUMN_CUT_BELOW = 0.3
+
+
+def column_cut():
+    """Head frame: everything in the column's footprint, inside the lower box, above the level cut"""
+    zc = to_box(TX, TY - TUBE_OD / 2, TUBE_END)[2] - COLUMN_CUT_BELOW
+    return tilt(box(-BIG, -BIG, zc, BIG, BIG, BIG)) ^ zcyl(TX, TY, TALL_D + 1.0, BOSS_TOP - 5.0, TUBE_TOP + 30.0) ^ interior()
 
 
 def seat_coupon():

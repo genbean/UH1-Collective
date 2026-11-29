@@ -55,7 +55,7 @@ GRIP_OD = 37.1                          # the MkII knurl's tips (r 18.55); the c
 GRIP_END_R = 2.5
 GRIP_BAND = 3.5
 BACKLASH = 0.1                          # taken off each tooth's thickness at the pitch circle
-FRICTION = dict(od=37.0, h=12.0, bore=25.3, gap=0.2, slot=1.5, edge_r=2.0)   # its O-ring groove is huey_head's FACE_GLAND
+FRICTION = dict(od=37.0, h=12.0, bore=25.3, gap=0.2, slot=1.5, edge_r=1.0, bottom_r=2.0)   # its O-ring groove is huey_head's FACE_GLAND
 
 
 def cyl(r, z0, z1, x=h.TX, y=h.TY):
@@ -287,7 +287,8 @@ def friction_collar():
     c = cyl(f["od"] / 2, z0, top)
     ear = box(h.TX + 15.0, h.TX + 27.0, h.TY - 7.0, h.TY + 7.0, z0, top)     # 1.2 mm round the countersunk head
     c = c.fuse(ear).clean()
-    c = cq.Workplane().add(c).faces(">Z or <Z").edges().fillet(f["edge_r"]).val()   # top and bottom outside edges, ear too
+    c = cq.Workplane().add(c).faces("<Z").edges().fillet(f["bottom_r"]).val()    # bottom outside edges, ear too
+    c = cq.Workplane().add(c).faces(">Z").edges().fillet(f["edge_r"]).val()      # top (the O-ring's face)
     c = c.cut(cyl(f["bore"] / 2, z0 - 1, top + 1))
     c = c.cut(box(h.TX + 10.0, h.TX + 28.0, h.TY - f["slot"] / 2, h.TY + f["slot"] / 2, z0 - 1, top + 1))   # split
     # O-ring groove in the top face
