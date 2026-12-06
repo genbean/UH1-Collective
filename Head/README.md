@@ -2,9 +2,9 @@
 
 The collective's switch box, throttle and starter trigger. The box and both panels are cut to the real UH-1 panels' dimensions. The dimensions come from **dcval**'s scaled drawing of the panels, and the switch and label layout from **Kornskydiver**'s photos of a real UH-1 head. Both were posted in the ED Forums thread [Huey Collective Measurements](https://forum.dcs.world/topic/152333-huey-collective-measurements/); copies, with credits, are in [`reference`](reference/README.md). The switches are where the drawing has them, and everything is checked for collisions.
 
-Rev 5 grew out of head Rev 4 (no longer in the repository), which it compares itself with below. Rev 4 had made the head one print again: the box, the neck block, the faux friction knob and the trigger mount are all one part. The throttle grip is built from the MkII grip of [DIY Helicopter Collective Hall Effect](https://www.thingiverse.com/thing:5226353) by **Gazmac52** ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The friction knob's shape is measured off **hotpretzel**'s knob ([CC BY-NC](https://www.thingiverse.com/thing:4284120)): it and `HueyHeadR5-Body.stl` are for non-commercial use only. The SEARCH CONT hat is an ALPS 8-way stick switch on a small breakout board: see [`Hat/README.md`](Hat/README.md).
+The head is one print: the box, the neck block, the faux friction knob and the trigger mount are all one part. The throttle grip is built from the MkII grip of [DIY Helicopter Collective Hall Effect](https://www.thingiverse.com/thing:5226353) by **Gazmac52** ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The friction knob's shape is measured off **hotpretzel**'s knob ([CC BY-NC](https://www.thingiverse.com/thing:4284120)): it and `HueyHeadR5-Body.stl` are for non-commercial use only. The SEARCH CONT hat is an ALPS 8-way stick switch on a small breakout board: see [`Hat/README.md`](Hat/README.md).
 
-**Status:** designed and checked in CAD only. Nothing has been printed. The BOM in [`../BOM`](../BOM) lists Rev 5.
+The BOM in [`../BOM`](../BOM) lists every part.
 
 ![Rev 5's panels](renders/HueyHeadR5_Front.png)
 
@@ -26,15 +26,15 @@ The box, the neck, the friction knob, the tube boss with its 25.2 mm press-fit b
 
 ## Dimensions
 
-| | Rev 4 | Rev 5 (real panels) |
-|---|---|---|
-| Lower panel | 107 × 75 mm, 50 mm on the left | **85 mm wide, 69.01 mm tall on the right, 47.03 mm on the left** |
-| Its bottom edge | 15 mm flat, diagonal, 25 mm flat | **13 mm flat, a 51.8 mm diagonal, 25 mm flat** |
-| Upper panel | 67 × 50 mm, 20 mm in from the left | **55 × 41 mm, 15 mm in from each side** |
-| Upper box set back from the lower panel | 10 mm | 5 mm (see below) |
-| Box depth | 55 mm | 55 mm |
+| | |
+|---|---|
+| Lower panel | **85 mm wide, 69.01 mm tall on the right, 47.03 mm on the left** |
+| Its bottom edge | **13 mm flat, a 51.8 mm diagonal, 25 mm flat** |
+| Upper panel | **55 × 41 mm, 15 mm in from each side** |
+| Upper box set back from the lower panel | 5 mm (see below) |
+| Box depth | 55 mm |
 
-The tube stays centred across the lower box, at the same x as in Rev 4. The box is set at the height that puts the diagonal bottom under the tube where Rev 4's was, within 0.16 mm. So the neck, the knob, the grip, the gears and the trigger keep their places on the tube.
+The tube is centred across the lower box, with the diagonal bottom under it.
 
 ## Switches
 
@@ -43,7 +43,7 @@ Positions are from the drawing, measured from each panel's top-left corner (u ac
 - the search hat is centred between the lower two;
 - the upper panel's screws are in its four corners.
 
-| Switch | Drawn | Rev 5 | Why |
+| Switch | Drawn | Used | Why |
 |---|---|---|---|
 | GOV RPM INCR / DECR toggle | 13.4, 22.5 | 14.4, 22.5 | The drawing's 13.4 and 15.4 mm from the sides, averaged |
 | LDG LT FWD / DOWN toggle | 69.6, 22.5 | 70.6, 22.5 | Its mirror image: 14.4 mm in from the right |
@@ -59,24 +59,24 @@ The labels are laid out as on the real head (from photos of a real head). Each o
 - **STOP REL button:** STOP and REL stacked to its left; ENGINE and IDLE round it, 0.6 mm outside the button's 17.6 mm bezel (Same Sky PB4 datasheet), so the bezel doesn't cover them.
 - **Upper toggles:** SL / ON over the left one, STOW under it; LDG LT / ON over the right one, OFF under it. OFF is stacked on the centre line between them.
 
-The labels are cut from Routed Gothic Narrow (bundled in `../fonts/routed-gothic`, SIL Open Font License 1.1), a digitized Leroy lettering template like the engraved lettering on the real panels. They are 3 mm tall (Rev 4: 3.6 mm). SEARCH CONT and EXT are 2.6 mm, and ENGINE IDLE is 2.3 mm. The font's strokes are only 0.13 × the letter height (0.31–0.40 mm), narrower than a 0.4 mm nozzle's line, and the slicer dropped pieces of them. So every letter is grown 0.1 mm all round (`STROKE_GROW`), which makes the strokes 0.5–0.6 mm, and spaced 0.2 mm further apart, so the gaps between letters stay the font's. To make room, INCR sits 0.25 mm and RPM 0.65 mm right of their old places, and GOV 0.1 mm. `check_r5.py` checks that every label clears the screw heads, the switches' nuts, the hat's cap, the STOP REL button's bezel and the panel's edge.
+The labels are cut from Routed Gothic Narrow (bundled in `../fonts/routed-gothic`, SIL Open Font License 1.1), a digitized Leroy lettering template like the engraved lettering on the real panels. They are 3 mm tall. SEARCH CONT and EXT are 2.6 mm, and ENGINE IDLE is 2.3 mm. The font's strokes are only 0.13 × the letter height (0.31–0.40 mm), narrower than a 0.4 mm nozzle's line, and the slicer dropped pieces of them. So every letter is grown 0.1 mm all round (`STROKE_GROW`), which makes the strokes 0.5–0.6 mm, and spaced 0.2 mm further apart, so the gaps between letters stay the font's. `check_r5.py` checks that every label clears the screw heads, the switches' nuts, the hat's cap, the STOP REL button's bezel and the panel's edge.
 
-The lower panel's top two screws are 4 mm in from their corners (Rev 4: 4.5 mm), clear of GOV and LDG LT.
+The lower panel's top two screws are 4 mm in from their corners, clear of GOV and LDG LT.
 
-## What else changed to make it fit
+## How it all fits
 
 | | |
 |---|---|
-| **Upper box** | Set back 5 mm instead of 10, so the upper toggles' 26 mm bodies end 2 mm in front of the HeliSR's Pro Micro. |
-| **Upper panel screws** | In the four corners, as in Rev 4, on columns that run back to the rear wall either side of the HeliSR board. The toggles are spaced to clear them. |
-| **Panel screws** | All eight are **M3 × 16 countersunk** (an M3 × 20 fits too), in the same 6.4 mm columns, threaded M3 20 mm deep from the panel's back (`PANEL_THREAD`) and solid behind that. |
+| **Upper box** | Set back 5 mm from the lower panel, so the upper toggles' 26 mm bodies end 2 mm in front of the HeliSR's Pro Micro. |
+| **Upper panel screws** | In the four corners, on columns that run back to the rear wall either side of the HeliSR board. The toggles are spaced to clear them. |
+| **Panel screws** | All eight are **M3 × 16 countersunk**, in the same 6.4 mm columns, threaded M3 20 mm deep from the panel's back (`PANEL_THREAD`) and solid behind that. |
 | **Printed threads** | Every hole a screw of M3 or larger threads into is printed with its ISO metric thread, opened 0.15 mm for FDM (`thread_cut`), so nothing needs tapping: the panel columns (M3), the tube's set screw (M5), the trigger pivot in the right lug and the pull stop in the trigger's arm (M3). The M2 holes (the SearchHat board's bosses, the pull stop's seat) are 1.6 mm pilots: the screw cuts its own thread, or tap them M2 by hand. The HeliSR's four M3 screws go through clearance holes into nuts. |
 | **No air behind the neck** | The head prints on its rear wall, so any air between the neck block and that wall would print on supports, which are weaker than infill. Every piece of the neck block (the boss, the AS5600 pod, the flare, the neck and the tube's column) is carried straight back to the rear wall and capped again at its own top, square to the tube, and only then are the switches' room, the AS5600's way in, the pinion pocket's window and the leads' hole cut out of it. The USB cable goes into the tube through the 20 mm round opening in the column's lip, which is the tube's stop. The column's top is then cut off level with the box, 0.3 mm under the tube's front edge so the carbon just shows, which leaves room for pliers on the USB plug; the lip stays on the back half. |
 | **HeliSR board** | The upper box is 38.5 mm tall inside, which is less than the board's 39.3 mm. The board's USB end sits 1.4 mm down in the wire slot through the floor. It is still centred across the upper box. |
-| **AS5600 sensor board** | It is square to the box (Rev 4 turned it 15°, with the pinion). Turned, its way in from the front would come out through the narrower box's right wall. The chip is still centred over the magnet. |
+| **AS5600 sensor board** | It is square to the box: turned, its way in from the front would come out through the box's right wall. The chip is centred over the magnet. |
 | **Search hat** | An ALPS RKJXM1015004 8-way stick switch on a small board ([`PCB/SearchHat`](../PCB/SearchHat/README.md)) that screws to four bosses printed on the lower panel's back, behind a 13.5 mm hole. Nothing is glued, and the panel prints without supports. Its labels sit round the 28 mm cap: SEARCH CONT and EXT over it, the arrow and RETR under it. See [`Hat/README.md`](Hat/README.md). |
-| **Tube set screw** | Straight ahead, as in Rev 4: drill the tube's 5.2 mm hole through its front, 10 mm below its top end. The hat's recess in the neck opens in front of the screw's hole, so the screw goes in through it with the lower panel off. All 7.75 mm of its thread is in solid boss, with at least 2 mm of wall all round. |
-| **Slot between the boxes** | 37.6 × 40.5 mm: across the upper box between its screw columns, and from the rear wall forward to 1.5 mm behind the rib the upper panel bears on (Rev 4: 25 mm deep). |
+| **Tube set screw** | Straight ahead: drill the tube's 5.2 mm hole through its front, 10 mm below its top end. The hat's recess in the neck opens in front of the screw's hole, so the screw goes in through it with the lower panel off. All 7.75 mm of its thread is in solid boss, with at least 2 mm of wall all round. |
+| **Slot between the boxes** | 37.6 × 40.5 mm: across the upper box between its screw columns, and from the rear wall forward to 1.5 mm behind the rib the upper panel bears on. |
 | **Lower box's upper-box joint** | The upper box reaches 1 mm down into the lower box's top wall, so the HeliSR's lower screw holes don't cut through a seam (that left the body's mesh open). |
 
 ## Room behind the switches
@@ -156,7 +156,7 @@ The only bend in the route is in the open, where the leads turn from the groove 
 | Lower | GOV RPM INCR / DECR | APEM 637H/2 toggle, (ON)-OFF-(ON) | IN1 / IN2 |
 | Lower | LDG LT EXT / OFF / RETR | APEM 639H/2 toggle, ON-OFF-ON | IN3 / IN4 |
 | Lower | SEARCH CONT EXT / RETR / L / R | ALPS RKJXM1015004 8-way stick on the SearchHat board ([`Hat/README.md`](Hat/README.md)); a diagonal joins its two neighbours | IN9 – IN12 |
-| Lower | SEARCH CONT centre push (optional) | the same switch | IN15 |
+| Lower | SEARCH CONT centre push | the same switch | IN15 |
 | Lower | STOP REL | Same Sky PB4-M-BK-D-67 push button | IN8 |
 | Upper | SL ON / OFF / STOW | APEM 639H/2 toggle, ON-OFF-ON | IN5 / IN6 |
 | Upper | LDG LT ON / OFF | APEM 636H/2 toggle, ON-ON | IN7 |
@@ -164,7 +164,7 @@ The only bend in the route is in the open, where the leads turn from the groove 
 | Throttle | Twist grip | AS5600 sensor board | AX4 |
 | Base | Collective | AS5600 sensor board in the MkIII base | AX1 |
 
-IN13, IN16, AX2 and AX3 are spare, and IN15 too if the hat's centre push isn't wired.
+IN13, IN16, AX2 and AX3 are spare.
 
 ### Wiring and programming
 
@@ -226,7 +226,7 @@ Closest clearances:
 - the upper toggles to the HeliSR board and Pro Micro: 1.5 mm;
 - the hat's J1 plug: its end 2.2 mm under the lower box's top wall.
 
-The trigger, the mount and the throttle are Rev 4's, where a full mock assembly checked them:
+A full mock assembly checked the trigger, its mount and the throttle:
 - **The trigger's action**, turning it about its pivot: released, its tail rests on the mount and the button is clear of the arm; pulled, the arm meets the button after 0.5 mm and presses it 0.15, 0.25 and 0.45 mm at 4.0°, 4.6° and 5.6° of pull; the set screw stops it where the table under [Setting the stop](#starter-trigger) says; its top stays 1.1 mm or more under the sloping bottom up to the stop; even backed right off, it ends 5.9 mm short of the grip and the friction collar.
 - **The throttle through its travel**, from the idle stop to full open (181°): the grip and pinion mesh without touching, the filled part of the grip stays clear of the pinion, and nothing touches the head or the AS5600. The lug stays inside the groove and meets the hard stops at 0° and 181°.
 - **Each part goes in its own way without touching anything:** the pinion, up the neck and sideways into its pocket; the magnet shaft, in from the front and down into the pod; the AS5600 sensor board, along its grooves; the tube's set screw, from the front; the tube, grip and collar; the trigger's pivot, from the left; the pull stop's set screw, out of the arm backward; the trigger with its spring, straight back out from between the lugs; the starter switch, back out of its pocket.
@@ -252,9 +252,9 @@ All STLs except the hat's cap are in the head's own frame, so they open assemble
 | Friction collar | `HueyHeadR5-FrictionCollar.stl` | bottom face down (O-ring groove up) | |
 | Pinion | `HueyHeadR5-Pinion.stl` | shoulder up, toothed face on the bed, as it comes | See [The pinion goes in one way up](#the-pinion-goes-in-one-way-up). The magnet shaft slides into its hex (4.6 mm across flats, 0.15 over the shaft) |
 | Magnet shaft | `HueyHeadR5-MagnetShaft.stl` | cap face down | Takes the 6 × 2.5 mm diametric magnet (Radial Magnets 9049) in a 6.2 mm bore, 2.6 mm deep, flush with the cap's top and 1.0 mm under the chip, with 1.9 mm of cap round it |
-| Sensor seat coupon | `HueyHeadR5-SensorSeatCoupon.stl` | the same way round as it sits in the head printed on its rear wall | Optional: try your AS5600 sensor board in it first |
-| Grip bearing coupons | `HueyHeadR5-GripBearingCoupons.stl` | flat, labels up | Optional: the 25.2 ring checks the head's tube bore on the carbon tube |
-| O-ring coupon | `HueyHeadR5-ORingCoupon.stl` | upright, like the grip | A 7 mm slice of the grip's bore with one O-ring groove, cut exactly as the grip's (about 2 g). Fit a greased O-ring and slide it on the carbon tube before printing the grip: it should turn with a light, even drag, with no plastic touching the tube |
+| Sensor seat coupon | `HueyHeadR5-SensorSeatCoupon.stl` | the same way round as it sits in the head printed on its rear wall | A fit test to print first: try your AS5600 sensor board in it |
+| Grip bearing coupons | `HueyHeadR5-GripBearingCoupons.stl` | flat, labels up | A fit test to print first: the 25.2 ring checks the head's tube bore on the carbon tube |
+| O-ring coupon | `HueyHeadR5-ORingCoupon.stl` | upright, like the grip | A fit test to print first: a 7 mm slice of the grip's bore with one O-ring groove, cut exactly as the grip's (about 2 g). Fit a greased O-ring and slide it on the carbon tube before printing the grip: it should turn with a light, even drag, with no plastic touching the tube |
 
 `stl/ref/` holds stand-ins used by the scripts (tube, magnet, sensor board (`module.stl`), chip, M5 grub screw); they aren't printed.
 
@@ -273,7 +273,7 @@ The labels are recessed 0.6 mm into each panel's face. The `-WhiteText` file is 
 
 ### The pinion goes in one way up
 
-The pinion has full-width teeth (5.0 mm at every radius) over a plain 0.6 mm **shoulder** at one face, cut just under the root circle. (Rev 4's pinion had its tooth tips chamfered at 45° at both faces, so it fitted either way up, but those chamfers left only 3.2 mm of its 5.6 mm face at the pitch circle and 1.2 mm at the tips.) The shoulder is what clears the grip's neck, which rises 0.2 mm into the pinion's bottom face when the grip is pushed up to the ceiling. The other face has nothing near it.
+The pinion has full-width teeth (5.0 mm at every radius) over a plain 0.6 mm **shoulder** at one face, cut just under the root circle. The shoulder is what clears the grip's neck, which rises 0.2 mm into the pinion's bottom face when the grip is pushed up to the ceiling. The other face has nothing near it.
 
 - **Print it shoulder up**, toothed face on the bed, as the STL comes. The step is then on top and needs no support. The bed face has a 0.3 mm chamfer on the tips for the elephant's foot.
 - **Fit it shoulder down**, toward the grip's neck, when you push it up the neck and sideways into its pocket. Fitted upside down, its teeth hit the grip's neck as the grip slides up into mesh.
@@ -307,7 +307,7 @@ Every screw and nut is from [MonsterBolts](https://monsterbolts.com/), in packs 
 | Tube | M5 × 8 set screw, from the boss's front | the boss's printed M5 thread; the tip goes into the tube's front hole | 1 |
 | Trigger pivot | M3 × 25 countersunk, from the left lug's countersink | through the trigger, 8 mm into the right lug's printed thread | 1 |
 | Trigger pull stop | M3 × 4 set screw, from behind the trigger's arm | the arm's printed M3 thread; its tip meets the seat below (see [Setting the stop](#starter-trigger)) | 1 |
-| Pull stop seat | M2 × 8 Phillips flat head, head flush with the mount's face under the spring pocket | a 1.6 mm pilot (8.5 mm deep) behind a 90° countersink, tapped M2 by hand | 1 |
+| Pull stop seat | M2 × 8 Phillips flat head, head flush with the mount's face under the spring pocket | a 1.6 mm pilot (11 mm deep, 3 mm past the screw's tip) behind a 90° countersink, tapped M2 by hand | 1 |
 | SearchHat board | M2 × 8 Phillips flat head, from behind through the board | the four bosses on the lower panel's back: 1.6 mm pilots, the screw cuts its thread | 4 |
 | Friction collar | M4 × 12 countersunk, head 2 mm into one ear | M4 nut in the other ear's pocket | 1 |
 
@@ -344,7 +344,6 @@ The list for the whole collective, with part numbers and prices for the board, h
 | SearchHat Rev 1.0 board, JST SM06B-SRSS-TB and a 6-pin JST SH lead | 1 | [`../PCB/SearchHat`](../PCB/SearchHat/README.md); see [`Hat/README.md`](Hat/README.md) |
 | HeliSR Rev 4.0 board with its Pro Micro and JST cables | 1 | [`../PCB/HeliSR`](../PCB/HeliSR/README.md); the throttle's sensor board goes on AX4 (J14) |
 | Hot glue | a dab | Holds the AS5600 sensor board at the front of its grooves, and the starter switch in its pocket |
-| Ballast, steel or lead | ~50 g | Only if the base's gas strut lifts too much |
 
 ## Assembly
 
@@ -414,8 +413,3 @@ Settings you're likely to change in `huey_head_r5.py`:
 - the sensor board's grooves: `GROOVE_H`, `BOARD_CLR`;
 - the tube bore: `TUBE_BORE`;
 - the starter trigger: `REST_GAP` (button to arm, released), `TACT_*`, `LEAD_*`.
-
-## Not done yet
-
-- Nothing is printed. Print the coupons first: the sensor seat, the grip bearing rings (the tube bore) and the O-ring slice.
-- The base's balance: Rev 5's body is about 21 cm³ lighter than Rev 4's (145 against 166 cm³). Check the gas strut's lift with the head on.

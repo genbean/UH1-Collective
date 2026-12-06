@@ -767,7 +767,8 @@ STOP_SCREW = (SPRING[0], TACT[1] - 2.6, 4.0)   # (x, z, length) of the pull stop
                                       # pilot through the arm (tap it M3), turned in from behind
 # Where the pull stop's tip meets the mount's face, a kit M2 x 8 countersunk screw sits flush, so the set screw bears on
 # steel and not on plastic: a 90 degree countersink (head, 0.2 mm clearance, and its depth) and an M2 pilot (tap it by hand)
-STOP_SEAT = (4.2, 1.6, 8.5)           # countersink diameter at the face, M2 pilot diameter, pilot depth from the face
+STOP_SEAT = (4.2, 1.6, 11.0)          # countersink diameter at the face, M2 pilot diameter, pilot depth from the face:
+                                      # 3 mm past the M2 x 8's tip (8.5, 0.5 past, was too shallow)
 MOUNT_Z0 = TACT[1] - TACT_POCKET[1] / 2 - 1.5   # the mount's bottom; near the neck it meets the knob
 KNOB_GAP = 1.0
 PAD = (44.25, -17.75)                 # the finger pad's top front corner, where Rev 4's first trigger had it: its tip is

@@ -4,7 +4,7 @@ From a bare Pro Micro to a working game controller in about ten minutes.
 
 ## What you need
 
-- A **HeliSR Rev 4.0 board**, assembled ([PCB/HeliSR](../../PCB/HeliSR/README.md)). (It hasn't been built and tested yet.)
+- A **HeliSR Rev 4.0 board**, assembled ([PCB/HeliSR](../../PCB/HeliSR/README.md)).
 - A **5 V / 16 MHz Pro Micro** (ATmega32U4): the SparkFun one or a clone, micro-USB or USB-C. The 3.3 V / 8 MHz Pro Micro isn't supported.
 - A USB **data** cable (some charging cables have no data wires).
 - A PC with **64-bit Windows 10 or 11**.

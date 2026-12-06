@@ -1,6 +1,6 @@
 # SearchHat Rev 1.0: breakout board for the SEARCH CONT hat
 
-A small board for hat Rev 4 in the Huey head Rev 5 ([`Head/Hat`](../../Head/Hat/README.md)). It carries an **ALPS RKJXM1015004** 8-direction stick switch with a centre push, and screws to four bosses printed on the back of the lower panel. The switch's body comes through the panel's 13.5 mm hole and the cap goes on its stick.
+A small board for the SEARCH CONT hat in the Huey head Rev 5 ([`Head/Hat`](../../Head/Hat/README.md)). It carries an **ALPS RKJXM1015004** 8-direction stick switch with a centre push, and screws to four bosses printed on the back of the lower panel. The switch's body comes through the panel's 13.5 mm hole and the cap goes on its stick.
 
 | Front: faces the panel | Back, mirrored: as you see it from behind |
 |---|---|
@@ -12,7 +12,7 @@ A small board for hat Rev 4 in the Huey head Rev 5 ([`Head/Hat`](../../Head/Hat/
 | Holes | Four 2.2 mm holes for M2 × 8 countersunk screws, 8.5 mm from the switch's centre each way (17 mm apart). Every track and both ground pours stop 2.2 mm from each hole's centre, clear of the 3.8 mm screw head |
 | Switch | SW1, on the front, centred 11 mm from each long side and 14 mm below the top edge |
 | Connector | J1, a 6-pin JST SH 1.0 mm side-entry header (SM06B-SRSS-TB), on the back at the top. The plug goes in from the top edge and the cable leaves upward |
-| Wire pads | J2, six 2 mm-pitch plated holes (0.8 mm) along the bottom, to solder wires to instead of J1 |
+| Wire pads | J2, six 2 mm-pitch plated holes (0.8 mm) along the bottom; this build doesn't use them |
 | Ground | Pours on both sides, joined by eight vias |
 
 ## The switch
@@ -28,22 +28,20 @@ So the board ties PUSH and GND to ground. A–D are the four directions and COM 
 
 ## Pinout
 
-| Signal | Switch pin | J1 pin | J2 pad | HeliSR J2 pin | HeliSR input |
-|---|---|---|---|---|---|
-| R (right) | D | 1 | 1 | 5 | IN12 |
-| GND | PUSH ×3, GND | 2 (and the mounting tabs) | 3 | 1 or 10 | |
-| RETR (down) | C | 3 | 2 | 3 | IN10 |
-| CTR (centre push) | COM | 4 | 5 | 8 | IN15 (game button 17 in the UH-1 profile; leave it off if you don't want a centre button) |
-| EXT (up) | A | 5 | 4 | 2 | IN9 |
-| L (left) | B | 6 | 6 | 4 | IN11 |
+| Signal | Switch pin | J1 pin | HeliSR J2 pin | HeliSR input |
+|---|---|---|---|---|
+| R (right) | D | 1 | 5 | IN12 |
+| GND | PUSH ×3, GND | 2 (and the mounting tabs) | 1 or 10 | |
+| RETR (down) | C | 3 | 3 | IN10 |
+| CTR (centre push) | COM | 4 | 8 | IN15 (game button 17 in the UH-1 profile) |
+| EXT (up) | A | 5 | 2 | IN9 |
+| L (left) | B | 6 | 4 | IN11 |
 
-These are the inputs the tact-switch hats used (IN9–IN12 as EXT, RETR, L, R), so the existing profiles work as they are. The centre push is on IN15, game button 17 in the UH-1 profile.
+These are the inputs the UH-1 profile expects: IN9–IN12 as EXT, RETR, L, R, and the centre push on IN15, game button 17.
 
-The pin order isn't GND first. On J1 the signals follow the order their switch pins come round the ring, so every track on the back runs without a crossing; on J2 the same goes for the front. The silkscreen names them:
-- **J1:** "1" and "6" mark its ends on the back. Up the long edges, "J1: 1R 2GND 3RETR" and "J1: 4CTR 5EXT 6L". Seen from behind, pin 1 is on the right.
-- **J2:** each pad's name is under it, on both sides.
+The pin order isn't GND first. On J1 the signals follow the order their switch pins come round the ring, so every track on the back runs without a crossing. The silkscreen names them: "1" and "6" mark J1's ends on the back, and up the long edges it reads "J1: 1R 2GND 3RETR" and "J1: 4CTR 5EXT 6L". Seen from behind, pin 1 is on the right.
 
-**The lead:** cut a 6-pin JST SH jumper (A06SR06SR30K203A) in half, as for the HeliSR's ports. Plug one end into J1 and splice its wires into the HeliSR's J2 loom as in the table. Check pin 1 with a meter: cut jumpers come in both "same side" and "reversed" versions. Or leave J1 off and solder five or six wires to J2.
+**The lead:** cut a 6-pin JST SH jumper (A06SR06SR30K203A) in half, as for the HeliSR's ports. Plug one end into J1 and splice its wires into the HeliSR's J2 loom as in the table. Check pin 1 with a meter: cut jumpers come in both "same side" and "reversed" versions.
 
 ## Building it
 
@@ -59,13 +57,6 @@ Fitting it to the panel and the cap: [the hat](../../Head/Hat/README.md).
   - The lower M2 holes' library courtyards overlap J2's by about 0.5 mm. The screw head itself is 0.9 mm from the nearest pad.
   - The left PUSH pin gets one thermal spoke on the back, where R runs past it. A ground track on the back and the front pour join it as well.
 - **Fit in the head:** `Head/check_r5.py` places the board, the switch, J1 and a plug with its wires against the body, the toggles and the HeliSR board: all clear. The tightest spot is the end of J1's plug, 2.2 mm below the lower box's top wall. From about 12 mm behind the panel the slot up to the upper box is open, so the wires turn straight back and go up to the HeliSR.
-
-## Not checked
-
-Nothing is ordered or built yet. Still to check on a real part:
-- the footprint, against the switch itself: the pin centres come from two sources that agree, but neither is ALPS's own PCB drawing;
-- that A is really up, as the catalog's lever drawing reads. If a direction comes out wrong, swap its inputs in the profile, or swap the wires;
-- whether a countersunk M2 head sits well on the board's plain 2.2 mm hole. A small washer under each head is fine if it doesn't.
 
 ## Files
 

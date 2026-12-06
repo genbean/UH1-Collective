@@ -1,1 +1,5 @@
 orders/
+
+# KiCad autosave backups and lock files
+*-backups/
+~*.lck

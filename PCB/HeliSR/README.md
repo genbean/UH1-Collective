@@ -1,8 +1,5 @@
 # HeliSR Rev 4.0 – Pro Micro + I²C collective board (Huey head)
 
-> **One board built** (see [Checks](#checks-done-on-this-revision)); its I²C lines test clean, but no sensor has
-> been read on it yet. Since then the RST button has moved and changed to a PTS810. See [Firmware](#firmware).
-
 A small carrier board for the collective's switch box: a **SparkFun Pro Micro 5V/16 MHz** with **16 switch
 inputs** read through two 74HC165 shift registers, and **four I²C ports for AS5600 magnetic angle
 sensors**.
@@ -48,7 +45,7 @@ Mounting hole centres, in mm from the board's top-left corner (USB end left, J1 
 
 ## In the Huey head
 
-It fits head Rev 4 and Rev 5 on their spacers and screws. The parts on its front are JST SH height (head Rev 5's
+It fits head Rev 5 on its spacers and screws. The parts on its front are JST SH height (the head's
 `check_r5.py` takes them as 4.5 mm); the parts on its back (1.75 mm at most) sit in the 4 mm gap the spacers leave
 behind the board.
 
@@ -56,7 +53,7 @@ Two things to allow for:
 - **AX4 and AX2 are at the far end**: the top of the board in the head, just below the upper
   box's toggles. Their plugs go in from the front, like the others. Leave the wires room to turn there.
 - **The throttle's AS5600 needs four wires**, and so does the collective's, which runs up the tube
-  from the MkIII base (`Base`). Check the wire channels take four wires.
+  from the MkIII base (`Base`).
 
 ## Connectors
 
@@ -165,9 +162,7 @@ shipped as `firmware\HeliSR_Rev4.0_16MHz.hex`. It:
   pins TDI and TDO (PF7, PF6); SparkFun ships the Pro Micro with JTAG off in its fuses (high fuse 0xD8), but a clone
   with JTAG on would otherwise keep both pins from working as plain I/O.
 
-The sensor code is tested on a PC against a model of the PCA9546A and the AS5600 (`Software/firmware/test/host`).
-Nothing of this board's firmware has run on the board itself: the shift-register pins, the I²C timing on real
-cables, the bus recovery and the sensors' behaviour all wait for one. `Software/PLAN.md` lists what's still to check.
+The sensor code is also tested on a PC against a model of the PCA9546A and the AS5600 (`Software/firmware/test/host`).
 
 **Only this board.** The firmware is for Rev 4.0 only. Every build carries a tag saying so, INFO reports it, and HeliSR Configurator refuses a `.hex` tagged for another board and asks before flashing an untagged one or a Pro Micro whose firmware reports another board.
 
@@ -191,12 +186,6 @@ cables, the bus recovery and the sensors' behaviour all wait for one. `Software/
 3. **RN1, RN2**. The dot (pin 1) goes in the square pad.
 4. The JST headers and the RST button: solder all four of its pads.
 5. The two Pro Micro sockets last. Use low-profile headers for the sockets and for the Pro Micro's pins (the BOM lists a set): standard ones stand too tall for the USB cable in the head.
-
-## Pro Micro RP2040 compatibility
-
-Every pin the board uses is also there on the **SparkFun Pro Micro RP2040**, whose VCC pin is 3.3 V:
-its pins 2 and 3 (GPIO2, GPIO3) can be the RP2040's I2C1 SDA and SCL, and the pull-ups then go to 3.3 V. The AS5600
-sensor board is wired for 5 V, so it would need its VDD5V and VDD3V3 joined to run there. There is no RP2040 build of the HeliSR firmware. Not tried.
 
 ## DRC rules
 
@@ -227,17 +216,13 @@ the collective's BOM, [`../../BOM`](../../BOM).
 3. `finish_all_v4.py` widens the router's neck-downs, pours GND on both layers, adds GND stitching vias
    (`stitch_v4.py`), writes the DRC rules and title block (`finish_v4.py`), places the silk labels on both sides
    (`silk_fix_v4.py`), and DRCs the result.
-   The board here was routed with the RST button (a TL1015AF) at the far end. `rst_pts810_v4.py` then moved it, once:
-   it put a PTS810 between AX1 and the bottom-right hole, where the RST track already ran on the back, cut that track
-   there with two vias, removed its run to the far end, moved the RST and J7 labels and refilled the pours.
-   `gen_v4.py` now places the PTS810 there itself, so a fresh rebuild doesn't need that step.
-   `r11_vias_v4.py` then took the three vias out from under R11 (the AX4_SCL via there is the likely cause of the first
-   board's short), added a no-via rule area over R11's courtyard, re-routed what they had joined with Freerouting, and
-   added GND stitching vias where pour pieces were cut off. The one AX4_SCL link it left open (R8 to J14 pin 4) was
-   joined by one via at 36.26, 13.25, inside J14's outline, clear of every resistor, capacitor and the switch.
-   Then the vias were placed again by hand in KiCad (commit "optimizing via placement" and the edits after it): GND
-   stitching redone, and the SR_LOAD, IN10, VCC and AX1_SCL vias moved. `via_danger_v4.py` lists every via that
-   could pick up solder paste from another net (see Checks).
+   `gen_v4.py` places the RST button (a PTS810) between AX1 and the bottom-right hole. `r11_vias_v4.py` then takes
+   the vias out from under R11, adds a no-via rule area over R11's courtyard, re-routes what they joined with
+   Freerouting, and adds GND stitching vias where pour pieces are cut off. The one AX4_SCL link it leaves open (R8 to
+   J14 pin 4) is joined by one via at 36.26, 13.25, inside J14's outline, clear of every resistor, capacitor and the
+   switch. The vias on this board were then placed again by hand in KiCad: GND stitching redone, and the SR_LOAD,
+   IN10, VCC and AX1_SCL vias moved. `via_danger_v4.py` lists every via that could pick up solder paste from another
+   net (see Checks).
 4. `verify_netlist_v4.py` checks the netlist against the reference board and input map kept in `tools/` for it, and
    against the PCA9546A datasheet's pinout, and writes the input map.
 5. `export_v4.py` writes `HeliSR_Rev4.0_Gerbers.zip` and the two renders. `tools/make_bom.py` (at the repo root) then rewrites the
@@ -247,7 +232,7 @@ the collective's BOM, [`../../BOM`](../../BOM).
 
 - **KiCad 9 DRC:** 0 violations and 0 unconnected items at every severity (with `HeliSR_Rev4.0.kicad_dru`).
 - **Netlist:** checked pad by pad by `verify_netlist_v4.py`. J1, J2, U1, U2, RN1, RN2, C1–C3 and SW1 are on the
-  same nets as in the reference board, so the inputs and their shift order are unchanged. U3's pins match the
+  same nets as in the reference board kept in `tools/`, which sets the inputs and their shift order. U3's pins match the
   PCA9546A datasheet (TI SCPS148I): A0 1, A1 2, /RESET 3, SD0–SC1 4–7, GND 8, SD2–SC3 9–12, A2 13, SCL 14, SDA 15,
   VCC 16. Every port, pull-up and Pro Micro pin is as listed above, and every net joins at least two pads.
 - **Clearance:** the cheap-fab rules above. All copper is at least 0.5 mm from the edge, and every track and via at
@@ -269,10 +254,6 @@ the collective's BOM, [`../../BOM`](../../BOM).
 - **Silkscreen:** every label is 1.0 mm tall with a 0.16 mm stroke, outside every courtyard on its side, and at least
   0.5 mm from the next label. The front names the connectors (J1, J2, AX1–AX4), RST, USB and the front parts; the
   back names U3, C4, R1–R11 and the board.
-- **First board (2026-11-14),** built with the earlier layout (a TL1015AF at the far end): the PCA9546A answers and
-  reads back every channel setting, IN1–IN16 read open, and AX1–AX3 were clean. AX4's SCL read tied to GND, and still
-  did with that switch removed; with J14 and R11 taken off, every pad cleaned and the parts refitted, it cleared, and
-  the line test then passed for every port and every pair of ports. That switch's metal frame sat over an AX4_SCL via
-  and its frame tabs had no pads, which is why it was replaced anyway. `../../Software/firmware/BoardTest` is the
-  sketch that tests the lines.
+- **Line test:** `../../Software/firmware/BoardTest` is the sketch that tests a built board's lines, every port and
+  every pair of ports.
 - **Not checked:** the I²C circuit and the cable lengths are as calculated in the I²C section above, not measured.

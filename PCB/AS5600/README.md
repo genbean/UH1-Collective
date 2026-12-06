@@ -2,8 +2,6 @@
 
 A small board for the AS5600 magnetic angle sensor, 23.24 mm square and 1.6 mm thick, with four M2 holes. It fits the base lever's sensor pocket and the head's sensor pod, and plugs straight into a HeliSR Rev 4.0 AX port with a JST SR jumper: there's nothing to remove, measure or jumper. It goes with a 6 × 2.5 mm diametric magnet (Radial Magnets 9049).
 
-**Why our own board:** the collective first used ready-made AS5600 modules from Amazon. One of them had a short, and every one of the rest had R1–R4 either open or shorted, which didn't match the seller's wiring diagram. This board replaced them.
-
 | Front (chip side, faces the magnet) | Back |
 |---|---|
 | ![Front](AS5600_Rev1.0_Front.png) | ![Back, seen from below](AS5600_Rev1.0_Back.png) |
@@ -91,7 +89,7 @@ The base's lead also takes a 4-wire ribbon spliced into its jumper (Adafruit 388
 
 DIR is tied to GND, so the angle rises clockwise as seen from the chip's face. The firmware handles either direction:
 
-- **Throttle (head, AX4):** rises from idle to full open, as before.
+- **Throttle (head, AX4):** rises from idle to full open.
 - **Collective (base, AX1):** the angle falls as the lever lifts. When you set the range, the helper notices this and sets it the other way round; tick **Inverted** on the collective's axis (see `Software/docs/as5600.md`).
 
 ## Checks done

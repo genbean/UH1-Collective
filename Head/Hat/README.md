@@ -2,7 +2,7 @@
 
 `python hat4_r5.py ../stl` writes the lower panel and the cap (`python ../huey_head_r5.py ../stl` writes them too, with the rest of the head). `python hat4_r5.py --check` runs the checks below, and `python render_hat4.py renders` draws the pictures. `../check_r5.py` checks the whole head with this panel and the board.
 
-This is the head's fourth search hat, so the scripts and pictures call it hat Rev 4. The first three made the action from four tact switches with a printed rocker; they're no longer in the repository. This one buys the action. The **ALPS RKJXM1015004** is a sealed 8-direction stick switch with its own stops: 10° toward a side, 12° toward a diagonal. It also has a centre push. It sits on a small breakout board, [**SearchHat Rev 1.0**](../../PCB/SearchHat/README.md), which screws to four bosses printed on the lower panel's back. Nothing is glued. The panel prints face down without supports, because the bosses grow straight up off its back. The cap is the only other printed part.
+The scripts and pictures call it hat 4 (`hat4_*`). The **ALPS RKJXM1015004** is a sealed 8-direction stick switch with its own stops: 10° toward a side, 12° toward a diagonal. It also has a centre push. It sits on a small breakout board, [**SearchHat Rev 1.0**](../../PCB/SearchHat/README.md), which screws to four bosses printed on the lower panel's back. Nothing is glued. The panel prints face down without supports, because the bosses grow straight up off its back. The cap is the only other printed part.
 
 - **8-way:** a push toward a side joins one direction, a push toward a diagonal joins its two neighbours. Opposite sides can't go in together, and nor can three: the switch can't lean two ways at once.
 - **No slop:** the stick is metal, in the switch's own bearing. The board is held by four screws, and the switch's peg places it on the board.
@@ -21,7 +21,7 @@ Measured from the panel's back (its face is 2.5 mm in front):
 
 | | |
 |---|---|
-| Cap | A 28 mm terraced knob after the real one, its underside 2.6 mm in front of the panel's face. Its socket is 2.5 mm across (picked with test coupons: 2.49 and 2.50 fit) and 5.5 mm deep, and the stick's tip bears on its end. Its innermost 3.3 mm is a D, 1.85 mm from the flat to the far side (picked with test coupons), to grip the stick's D (catalog: the last 3.5 mm is cut to 1.4 mm from the flat to the far side, the flat facing A). With a 4.5 mm socket the rim stopped 2 mm off the panel at full deflection; 5.5 brings it 1 mm nearer, and on the built hat it clears the panel by about 1 mm. The cap fits the stick snugly (confirmed) |
+| Cap | A 28 mm terraced knob after the real one, its underside 2.6 mm in front of the panel's face. Its socket is 2.5 mm across (picked with test coupons: 2.49 and 2.50 fit) and 5.5 mm deep, and the stick's tip bears on its end. Its innermost 3.3 mm is a D, 1.85 mm from the flat to the far side (picked with test coupons), to grip the stick's D (catalog: the last 3.5 mm is cut to 1.4 mm from the flat to the far side, the flat facing A). At full deflection its rim clears the panel by about 1 mm. The cap fits the stick snugly |
 | Stick | Measured 0.085" (2.16 mm) across, its tip 0.320" (8.13 mm) off the panel's face: 14.63 mm from the switch's mounting face |
 | Switch | Its 11 mm body comes through the panel's 13.5 mm hole, its front flush with the face (0.1 mm proud) |
 | Board | Its front on the four bosses, 4.0 mm behind the panel's back; its back at 5.6. J1 ends at 8.5 and the switch's pins at 7.2. The neck is cut to 13.5 there (`HAT_DEPTH` in `../huey_head_r5.py`) |
@@ -36,15 +36,15 @@ The board's outline, holes and parts come from `PCB/SearchHat/SearchHat_Rev1.0_m
 |---|---|
 | `HueyHeadR5-LowerPanel-Black` / `-WhiteText` | Face down, as the upper panel (Arachne, 0.42 mm first layer: see the head's [README](../README.md#white-labels-on-a-p1s-with-ams)); no supports |
 | `HueyHeadR5-Hat-Cap.stl` | Base down, as it comes: the stick's socket opens on the bed, with a lead-in for the first layer's squash |
-| `HueyHeadR5-Hat-SocketTest.stl` | As it comes, labels up. Six loose 12 × 15 mm test coupons in one print (`socket_test.py`), small enough to go over the stick with the hat installed, one D hole each: 2.5 mm round, cut flat 1.75–2.00 mm from the far side in 0.05 steps, each labelled, for `SOCKET_FLAT_W`. Print it the way you print the cap, turn each one until it drops onto the stick's flat, and push. These coupons set the cap: round 2.5 (2.49 and 2.50 fit), D 1.85. Only for re-tuning, e.g. another filament or printer |
+| `HueyHeadR5-Hat-SocketTest.stl` | As it comes, labels up. A fit test to print first: six loose 12 × 15 mm test coupons in one print (`socket_test.py`), small enough to go over the stick with the hat installed, one D hole each: 2.5 mm round, cut flat 1.75–2.00 mm from the far side in 0.05 steps, each labelled. Print it the way you print the cap, turn each one until it drops onto the stick's flat, and push. The cap is drawn round 2.5 (2.49 and 2.50 fit), D 1.85 (`SOCKET_FLAT_W`); if another coupon fits better on your printer, set `SOCKET_FLAT_W` to it and write the cap again |
 
 To buy:
 - **ALPS RKJXM1015004** (Mouser 688-RKJXM1015004).
 - **The SearchHat Rev 1.0 board**: `PCB/SearchHat/SearchHat_Rev1.0_Gerbers.zip`. Its own README covers building it.
-- **JST SM06B-SRSS-TB** for J1, and a 6-pin JST SH jumper to cut in half for the lead. Or leave J1 off and solder the wires to the board's J2 pads.
+- **JST SM06B-SRSS-TB** for J1, and a 6-pin JST SH jumper (A06SR06SR30K203A) to cut in half for the lead.
 - **4 × M2 × 8 Phillips flat head** (DIN 965, black oxide).
 
-Wiring: the same inputs as the head's earlier tact-switch hats, so the profiles don't change. The centre push is extra.
+Wiring, as the UH-1 profile expects it:
 
 | Signal | Board J1 pin | HeliSR J2 pin | Input |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Wiring: the same inputs as the head's earlier tact-switch hats, so the profiles 
 | L | 6 | 4 | IN11 |
 | R | 1 | 5 | IN12 |
 | GND | 2 | 1 or 10 | |
-| CTR (centre push) | 4 | 8 | IN15 (game button 17 in the UH-1 profile; optional) |
+| CTR (centre push) | 4 | 8 | IN15 (game button 17 in the UH-1 profile) |
 
 ## Fitting it
 
@@ -68,13 +68,7 @@ Wiring: the same inputs as the head's earlier tact-switch hats, so the profiles 
 
 `hat4_r5.py --check` puts the panel, the board, the switch, J1, the screws and the cap in place.
 - **At rest:** nothing overlaps. The M2s overlap only their pilots, where they cut the thread.
-- **Tipping:** the drawing doesn't say where the stick's pivot is. So it tries three places: the body's front, its middle and the mounting face. For each, it tips the cap all 8 ways until its rim meets the panel's face: 10.3–10.7°, short of the catalog's 12° stop. The built hat says otherwise: with the cap 1 mm farther out, its rim still stopped 2 mm off the panel at full deflection, so the real stop or pivot is gentler than this model, and the 5.5 mm socket follows that measurement. At 12° every way, the stick clears the panel's hole and the cap clears the switch's body.
+- **Tipping:** the drawing doesn't say where the stick's pivot is. So it tries three places: the body's front, its middle and the mounting face. For each, it tips the cap all 8 ways until its rim meets the panel's face: 10.3–10.7°, short of the catalog's 12° stop. The real stop or pivot is gentler than this model: on the built hat the rim stops about 1 mm off the panel at full deflection, and the 5.5 mm socket depth is set from that. At 12° every way, the stick clears the panel's hole and the cap clears the switch's body.
+- **The switch's shape** comes from the ALPS catalog's drawing, including the 0.8 mm collar in front of its body.
 
 `../check_r5.py`: all clear, with the board, the switch, J1 and its plug and wires in place against the body, the toggles and the HeliSR board.
-
-## Not checked
-
-The hat is built: the cap fits and its rim clears the panel by about 1 mm at full deflection. Still to check:
-- the switch's real dimensions: everything here comes from the ALPS catalog's drawing, including the 0.8 mm collar in front of its body, which is read off the drawing;
-- that A is EXT, as the catalog's lever drawing reads. If not, swap the inputs in the profile;
-- the M2 × 8s in the deeper pilots (the first pilots, 1 mm short of the face, let them bottom out).

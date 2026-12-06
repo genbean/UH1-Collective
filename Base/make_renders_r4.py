@@ -59,7 +59,7 @@ def to_mesh(shape):
 COLOURS = {
     "frame": (227, 178, 60), "shell": (217, 166, 48),
     "lever_sensor": (76, 175, 80), "lever_cable": (59, 143, 64), "lever_dowel": DOWEL,
-    "strap": (192, 57, 43), "felt": (91, 80, 72), "friction_knob": (35, 37, 39),
+    "strap": (192, 57, 43), "felt": (91, 80, 72), "brake_knob": (35, 37, 39),
     "cover_sensor": (63, 120, 194), "cover_cable": (63, 120, 194), "strut_collar": (232, 118, 44),
     "bearing_inner": (141, 148, 156), "bearing_outer": (141, 148, 156), "bearing_seal": (32, 34, 36),
     "carbon_tube": (58, 61, 66), "gas_strut": (43, 46, 51), "hose_clamp": (213, 217, 221),
@@ -305,7 +305,7 @@ def main():
                "MkIII base Rev 4: 73 mm (2.87 in) wide",
                "One shell over the lever in place of the caps, 6808-2RS thin bearings, the brake behind the hub"),
          "rev4_hero.png")
-    save(title(R.render(hide(P0, "shell", "friction_knob", "hardware"), (-0.45, -0.85, 0.38), size=(1600, 1050),
+    save(title(R.render(hide(P0, "shell", "brake_knob", "hardware"), (-0.45, -0.85, 0.38), size=(1600, 1050),
                         focus=focus, zoom=1.05)[0], "Rev 4 with the shell off",
                "The lever on its bearings, the brake strap behind the hub"), "rev4_open.png")
     save(title(R.render(P0, (0.75, 0.6, 0.5), size=(1600, 1050), focus=focus, zoom=1.05)[0],
@@ -316,7 +316,7 @@ def main():
          "rev4_32deg.png")
 
     # the brake and the slotted up-stop: frame, caps and covers hidden, from behind and below
-    inner = ("frame", "shell", "friction_knob", "cover_sensor", "cover_cable", "hardware", "bearing_outer",
+    inner = ("frame", "shell", "brake_knob", "cover_sensor", "cover_cable", "hardware", "bearing_outer",
              "bearing_seal", "usb_cable", "gas_strut", "strut_pins", "strut_collar", "carbon_tube", "hose_clamp")
     for th, P, name, sub in ((0.0, P0, "rev4_brake_lugs.png", "At 0 deg the strap's arm runs between the two up-stop "
                               "lugs, 2 mm clear of each; the hub between them is a plain cylinder for the felt"),
@@ -355,7 +355,7 @@ def brake_lever_in(C, lift=12.0):
     felt. In section on the tube's plane, the lever lift mm short of its seats; the shell, knob and tube not on yet"""
     up = v.V(0, 0, lift)
     moving = set(v.TURNS) | {"bearing_outer", "bearing_seal"}
-    later = ("shell", "friction_knob", "hardware", "cover_sensor", "cover_cable", "magnet", "usb_cable", "gas_strut",
+    later = ("shell", "brake_knob", "hardware", "cover_sensor", "cover_cable", "magnet", "usb_cable", "gas_strut",
              "strut_pins", "strut_collar", "carbon_tube")
     P = {}
     for name, shp in v.build(0.0).items():
@@ -468,8 +468,8 @@ def screw_views(P0):
                "clevis's rib, head on +y, nut on -y", [np.array([v.HINGE_X, 0, v.HINGE_Z])]),
               ("Brake strap + felt (printed)", "hinged under the hub, on the clevis's rib; the felt on the hub",
                [np.array([(v.STRAP_R0 + 4) * np.cos(a), 0, (v.STRAP_R0 + 4) * np.sin(a)])]),
-              ("Friction knob (printed)", "the MkII knob, in its seat; the pocket in its underside takes an optional "
-               "10 mm spring", [np.array(v.on_bolt(4.0, -9.0).toTuple())])],
+              ("Brake knob (printed)", "the MkII knob, in its seat; the pocket in its underside takes an optional "
+               "10 mm spring (not fitted on the built collective)", [np.array(v.on_bolt(4.0, -9.0).toTuple())])],
              (0, -1, 0), "MkIII base Rev 4 screws: the brake, in section on the tube's plane", "rev4_screws_brake.png",
              focus=((-15, 0, -50), (70, 0, 72)), zoom=1.0, parallel=True)
     labelled(P0, [("M3 x 12 countersunk  (x4)", "sensor cover: into M3 threads tapped through the pillow block and the "
@@ -547,7 +547,7 @@ def lever_exploded(C):
 def exploded(C):
     P = v.build(0.0)
     I = {}
-    for n in ("frame", "shell", "lever_sensor", "lever_cable", "strap", "felt", "friction_knob", "cover_sensor",
+    for n in ("frame", "shell", "lever_sensor", "lever_cable", "strap", "felt", "brake_knob", "cover_sensor",
               "cover_cable", "magnet", "sensor_pcb", "sensor_chip", "gas_strut", "strut_collar", "hose_clamp"):
         I[n] = d.Item(n, to_mesh(P[n]), C[n])
     for s in (-1, 1):
@@ -607,7 +607,7 @@ def exploded(C):
     pull("hinge nut", (0, 0, 0), 30)
     u = np.array(v.bolt_axis()[0].toTuple())
     K = T + u * 45                                                     # the knob, up its bolt's axis off the shell
-    mv(["friction_knob"], K)
+    mv(["brake_knob"], K)
     pull("brake bolt", K, 40)
 
     parts = [("Frame", "pillow blocks, anchor clevis, up-stop pad, down-stop pillars, the brake strap's bay",
@@ -624,8 +624,8 @@ def exploded(C):
              ("Cable cover", "goes on over the USB cable", ["cover_cable"]),
              ("Brake strap + felt", "on its hinge pin before the lever goes in; its nut drops into the head's slot",
               ["strap"]),
-             ("Friction knob", "the MkII knob: an M5 hex pocket, and a pocket underneath for an optional spring",
-              ["friction_knob"]),
+             ("Brake knob", "the MkII knob: an M5 hex pocket, and a pocket underneath for an optional spring",
+              ["brake_knob"]),
              ("Gas strut", "X AUTOHAUX 6 in, 45 N", ["gas_strut"]),
              ("Strut collar", "clamped on the tube", ["strut_collar"]),
              ("Hose clamp", "on the socket's mouth", ["hose_clamp"]),

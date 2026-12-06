@@ -44,8 +44,8 @@ to a 6 mm rib there. So far forward, the strap's swing presses the felt evenly a
 an M5 nut. The knob sits in a seat sunk into the shell's top, and its M5 x 35 bolt leans forward 30 deg from vertical,
 so turning it draws the head up and forward and the strap swings about its hinge onto the hub: 59 mm of leverage
 about the hinge, where a vertical bolt would get 31. The shell is solid behind the hub, so the seat's load goes
-straight into its walls. The knob has a pocket in its underside for an optional spring; without one it sits on the
-seat. The strap goes in before the lever and leans back onto its bay's back wall while the lever drops past it; a
+straight into its walls. The knob sits on the seat; a pocket in its underside takes an optional spring (the built
+collective has none). The strap goes in before the lever and leans back onto its bay's back wall while the lever drops past it; a
 ramp in the shell's bay swings it forward onto the hub as the shell goes on, so the nut is on the bolt's axis.
 Up-stop: two lugs under the back of the hub, either side of the strap, land on a pad behind the axis at 32 deg.
 
@@ -311,6 +311,8 @@ SHELL_SCREW_L = 50
 SHELL_CB_R = 3.6                                 # the 7 mm heads, 0.1 mm clear
 CAP_HEAD_Z = SHELL_SCREW_L / 2                   # 25: the joint at the screw's middle
 CAP_NUT_Z = CAP_HEAD_Z - SHELL_SCREW_L + r.LS_TIP_PAST_NUT + r.LS_NUT_T   # -20.8: the nut pocket's top
+SCREW_PAST = 4.0                                 # every blind hole runs at least 3 mm past its screw's tip (1 mm here
+                                                 # was too little); check_screw_depth.py checks them all
 # The joint between the frame and the shell: a diamond grid of square pyramids standing on the frame's top faces and
 # sunk into the shell's, wherever the two meet, so the shell locates positively, fore and aft and side to side, as the
 # screws pull it down. Diamond bases (corners fore-aft and across), 45 deg flanks (no supports, either part's way up),
@@ -640,7 +642,7 @@ def frame():
         yb = s * CAP_BOLT_Y
         for x in (-CAP_BOLT_X, CAP_BOLT_X):
             zb, hc = CAP_NUT_Z - t4 - 0.3, a4 / math.sqrt(3)                       # hc: centre to corner
-            cuts += [cyl(m.LS_CLR_R, (x, yb, CAP_HEAD_Z - SHELL_SCREW_L - 1), (x, yb, 1)),   # M4 x 50, past its tip
+            cuts += [cyl(m.LS_CLR_R, (x, yb, CAP_HEAD_Z - SHELL_SCREW_L - SCREW_PAST), (x, yb, 1)),   # M4 x 50, past its tip
                      hexprism(a4, (x, yb, zb), (x, yb, CAP_NUT_Z)),                          # its nut, flats facing y,
                      box(x - hc, x + hc, *sorted((yb, s * (BLOCK_Y1 + 1))), zb, CAP_NUT_Z)]  # slid in from outside
     aw = (r.ROD_TAB_T + 0.6) / 2 + r.CLEVIS_T
@@ -1233,9 +1235,9 @@ def knob_seat_cuts():
             cyl(m.M5_CLR_R, on_bolt(T_CEIL - 1.0).toTuple(), on_bolt(1.0).toTuple()), bay]
 
 
-def friction_knob(s=0.0):
-    """Rev 3's knob (the MkII knob with an M5 hex pocket) with its floor at KNOB_FLOOR and a pocket in its underside for
-    an optional spring; in its seat, s along the bolt off it (0: no spring, the knob on the seat)"""
+def brake_knob(s=0.0):
+    """the MkII knob with an M5 hex pocket, its floor at KNOB_FLOOR, and a pocket in its underside for an optional
+    spring; in its seat, s along the bolt off it (0: no spring, the knob on the seat)"""
     from OCP.StlAPI import StlAPI_Reader
     from OCP.TopoDS import TopoDS_Shape
     raw = TopoDS_Shape()
@@ -1247,7 +1249,7 @@ def friction_knob(s=0.0):
     k = k.fuse(cyl(6.2, (0, 0, 0.5), (0, 0, zt - 0.3)))                     # fill the MkII's M6 pocket and hole
     k = k.cut(hexprism(m.M5_HEAD_AF, (0, 0, zf), (0, 0, zt + 1)))           # M5 hex pocket, open at the top
     k = k.cut(cyl(m.M5_CLR_R, (0, 0, -1), (0, 0, zf + 0.1)))                # M5 clearance up to the floor
-    k = k.cut(cyl(5.3, (0, 0, -1), (0, 0, SPRING_POCKET)))                  # the spring's pocket
+    k = k.cut(cyl(5.3, (0, 0, -1), (0, 0, SPRING_POCKET)))                  # the optional spring's pocket
     k = k.cut(cq.Solid.makeCone(hr + 0.8, hr - 0.2, 1.0, V(0, 0, zt - 1.0), V(0, 0, 1)))   # lead-in at the mouth
     return rot_y(k.clean(), -KNOB_TILT).translate(on_bolt(s))
 
@@ -1404,7 +1406,7 @@ def hardware():
 TURNS = ("lever_sensor", "lever_cable", "lever_screws", "tube_lock", "sensor_screws", "lever_dowel", "carbon_tube", "hose_clamp", "sensor_pcb",
          "sensor_chip", "bearing_inner", "sensor_wires")
 PRINTED = ["frame", "shell", "lever_sensor", "lever_cable", "lever_dowel", "strap", "cover_sensor", "cover_cable",
-           "strut_collar", "friction_knob"]
+           "strut_collar", "brake_knob"]
 
 
 _STATIC = {}
@@ -1542,7 +1544,7 @@ def static_parts():
     if not _STATIC:
         fr, sh, _ = joint_grid(chamfer_edges(frame(), exclude=joint_edge), shell())
         _STATIC.update({"frame": fr, "shell": sh, "strap": strap(), "felt": felt(),
-                        "cover_sensor": cover_sensor(), "cover_cable": cover_cable(), "friction_knob": friction_knob(),
+                        "cover_sensor": cover_sensor(), "cover_cable": cover_cable(), "brake_knob": brake_knob(),
                         "hardware": hardware(), "magnet": magnet(),
                         "bearing_outer": fuse(*[bearing(s)[0] for s in (-1, 1)]),
                         "bearing_seal": fuse(*[bearing(s)[2] for s in (-1, 1)])})
@@ -1569,7 +1571,7 @@ def build(theta=0.0):
 # diameter, so they overlap a tapped pilot), parts that rest on each other, and the cables in their channels.
 ALLOWED = {("bearing_inner", "lever_cable"), ("bearing_inner", "lever_sensor"), ("felt", "strap"),
            ("frame", "hardware"), ("hardware", "shell"), ("cover_sensor", "hardware"),
-           ("cover_cable", "hardware"), ("friction_knob", "hardware"),
+           ("cover_cable", "hardware"), ("brake_knob", "hardware"),
            ("frame", "strut_pins"), ("gas_strut", "strut_pins"), ("strut_collar", "strut_pins"),
            ("lever_cable", "lever_screws"), ("lever_screws", "lever_sensor"), ("carbon_tube", "hose_clamp"),
            ("hose_clamp", "lever_cable"), ("hose_clamp", "lever_sensor"), ("carbon_tube", "strut_collar"),
@@ -1733,13 +1735,13 @@ def check_brake(angles=None):
     lo = {}
     for th in angles:
         lev = cq.Compound.makeCompound([*lever_halves(th), lever_screws(th)])
-        for k in ("strap", "felt", "friction_knob"):
+        for k in ("strap", "felt", "brake_knob"):
             d = gap(S[k], lev)
             if k not in lo or d < lo[k][0]:
                 lo[k] = (d, th)
     for k, (d, th) in lo.items():
         print(f"  {k:14s} to the lever: {d:.2f} mm at the closest ({th:.0f} deg)")
-    for k in ("frame", "shell", "hardware", "friction_knob"):
+    for k in ("frame", "shell", "hardware", "brake_knob"):
         print(f"  strap to the {k}: {gap(S['strap'], S[k]):.2f} mm, overlap {overlap(S['strap'], S[k]):.2f} mm3")
     print("  (the strap touches the hardware where the nut bears on its slot's face)")
 

@@ -2,9 +2,7 @@
 
 The collective's pivot base. The lever runs on two thin-section bearings and is printed as two halves; the 500 mm carbon tube slides into its socket. A small gas strut, from a clevis on the frame to a collar on the tube, holds the lever up against the head's weight, and a felt-lined brake strap behind the hub sets the drag. An AS5600 magnetic sensor in the lever's end reads its angle, and the USB cable leaves on the other side.
 
-Rev 4 is Rev 3, the first base built (2026-11), cut down to **73 mm (2.87 in)** wide along the pivot axis, against Rev 3's 130 mm, with the lever symmetrical about the tube. One shell over the top encloses the lever, in place of Rev 3's two bearing caps. The strut, collar, tube, socket, down-stops and fits are Rev 3's. What changes is everything along the pivot axis, the enclosure, and the brake, which moves behind the hub. Rev 3's own files are no longer in the repository (they're in its git history); the parts of its model that Rev 4 still uses are in `mk3_rev3.py` and `mk3_pivot.py` (see [Files](#files)).
-
-This is the current base. Its first frame, shell and lever were printed and assembled on 2026-11-08, and the bearing coupons fitted. Since then the lever is split on the tube's plane, the brake is a hinged strap, the side covers are 5 mm square plates, the USB cable leaves toward the front, and the lever's opening is 2 mm clear. The lever now carries the tube lock and the AS5600's screw posts, and the strut collar clamps from underneath. So reprint every printed part, and print the dowel-hole [coupon](#fit-test-coupons) before the lever.
+It is **73 mm (2.87 in)** wide along the pivot axis, with the lever symmetrical about the tube, and one shell over the top encloses the lever. The parts of the model it builds on are in `mk3_rev3.py` and `mk3_pivot.py` (see [Files](#files)).
 
 [![Rev 4, exploded](renders/rev4_exploded.png)](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Base/renders/rev4_exploded.html)
 
@@ -20,18 +18,18 @@ This is the current base. Its first frame, shell and lever were printed and asse
 
 ![At the 32° up-stop](renders/rev4_32deg.png)
 
-## What changes from Rev 3
+## At a glance
 
-- **Lever:** the hub is 43 mm long (Rev 3: 64), centred on the tube. The tube's plane moves from 9 mm off-centre to the middle. Rev 3's friction drum is gone. The halves split on the tube's plane instead of at the pivot axis, so each trunnion prints round, in one piece.
-- **Bearings:** 6808-2RS thin-section bearings, 40 × 52 × 7 mm, in place of the 6006-2RS (30 × 55 × 13). The trunnions grow to 40 mm across to suit.
-- **Frame:** 9 mm pillow blocks (Rev 3: 17). The base plate stops at their outer faces, so it's 63 × 127 mm (Rev 3: 100 × 116), with no wings or gussets out beside it. A front wall under the shell's carries its cut for the lever on down, so the two read as one piece.
-- **Shell:** one box over the lever, in place of the two caps, slotted for the tube. Four M4 × 50 socket head screws hold it to the pillow blocks, and a diamond grid in the joint locates it.
-- **Sensor:** the AS5600 board sits inside the sensor trunnion's end, flush with the bearing, so the side covers are 5 mm plates (Rev 3's are 15 mm deep).
-- **USB cable:** it turns toward the front on an 18 mm bend, through a pie-shaped relief in the cable trunnion's end, and runs forward in a tunnel under the cable cover, instead of Rev 3's spout.
+- **Lever:** the hub is 43 mm long, centred on the tube. The halves split on the tube's plane, so each trunnion prints round, in one piece.
+- **Bearings:** 6808-2RS thin-section bearings, 40 × 52 × 7 mm, on 40 mm trunnions.
+- **Frame:** 9 mm pillow blocks. The base plate stops at their outer faces, so it's 63 × 127 mm, with nothing out beside it. A front wall under the shell's carries its cut for the lever on down, so the two read as one piece.
+- **Shell:** one box over the lever, slotted for the tube. Four M4 × 50 socket head screws hold it to the pillow blocks, and a diamond grid in the joint locates it.
+- **Sensor:** the AS5600 board sits inside the sensor trunnion's end, flush with the bearing, so the side covers are 5 mm plates.
+- **USB cable:** it turns toward the front on an 18 mm bend, through a pie-shaped relief in the cable trunnion's end, and runs forward in a tunnel under the cable cover.
 - **Brake:** a felt-lined strap wraps the back of the hub, hinged at its bottom in the up-stop pad. A knob on top of the shell pulls it on, through a bolt that leans 30° forward.
-- **Up-stop:** two lugs under the back of the hub, one each side of the strap, land on a pad further back than Rev 3's.
+- **Up-stop:** two lugs under the back of the hub, one each side of the strap, land on a pad behind the axis.
 - **Frame gussets:** 45° gussets at all four corners of both pillow blocks.
-- **Strut anchor:** moved up and back, so the 45 N strut as bought balances the lever. Rev 3's first anchor was sized for a 40 N strut, so the 45 N strut pushed the lever up. Rev 3 now has the same anchor.
+- **Strut anchor:** placed so the 45 N strut as bought balances the lever (see [Balance](#balance)).
 
 The knob stands on top of the shell, leaning 30° forward; nothing sticks out behind the back face.
 
@@ -41,7 +39,7 @@ The knob stands on top of the shell, leaning 30° forward; nothing sticks out be
 |---|---|
 | `mk3_rev4.py` | the model. `python mk3_rev4.py` writes `stl/`, `stl/ref/` and `step/`; `--check` runs the interference, assembly and opening-clearance checks; `--openings` the openings' check alone; `--balance` the balance table and `renders/strut_balance_r4.png`; `--coupons` writes `stl/coupons/` |
 | `make_renders_r4.py` | the renders, screw maps, exploded view and screw chart, `renders/MkIII_Rev4_Assembly.glb`, and the complete collective in [`../renders`](../renders): the head's printed parts from `../Head/stl`, its search hat from `../Head/Hat`, and its bought parts (board, switches, screws, wires) carried over from the collective's GLB |
-| `mk3_rev3.py`, `mk3_pivot.py` | the shared library `mk3_rev4.py` builds on: Rev 3's and Rev 1's models, for the strut, its collar and anchor, the balance model, the MkII knob, the chamfers, the fit parameters and the geometry helpers. Nothing in them writes files |
+| `mk3_rev3.py`, `mk3_pivot.py` | the shared library `mk3_rev4.py` builds on, for the strut, its collar and anchor, the balance model, the MkII knob, the chamfers, the fit parameters and the geometry helpers. Nothing in them writes files |
 | `make_renders_r3.py` | the shared render helpers `make_renders_r4.py` uses (drawing, sections, GLB loading) |
 | `source/MkII-AdjustKnob.stl` | the MkII friction knob, which the brake knob is made from |
 | `stl/` | the printed parts |
@@ -53,7 +51,7 @@ Both scripts need CadQuery; the renders also need trimesh, manifold3d, pyvista a
 
 ## Fit-test coupons
 
-The coupons are short slices of the critical fits, so you can tune the tolerances on a few small prints instead of a failed lever or frame. The trunnion's and the bearing seat's have been printed and fitted (below). The lever's dowel holes are new, so print their coupon before the lever halves. The tube socket fitted as built; print its coupon if your tube or printer is new.
+The coupons are short slices of the critical fits, so you can tune the tolerances on a few small prints instead of a failed lever or frame. Print them first, with the filament and settings you'll use, and try them on your own bearings, tube and dowels.
 
 | File | What it is | Good fit | Change |
 |---|---|---|---|
@@ -70,11 +68,10 @@ The coupons are short slices of the critical fits, so you can tune the tolerance
 
 **What the coupons can't show:** the bearing seat coupon is one piece, so it can't show the frame and shell's split seat (below). The lever halves print as arches in the joint face (the socket and the radial cable bore), whose crowns are the least accurate layers; if the tube is tight only along the crown, scrape it rather than going up a step.
 
-The bearing coupons' `0` comes from how the bearings fitted as built:
-- **Seat:** +0.1 on the race's outside was a perfect fit in Rev 3's one-piece blocks. In Rev 4's seat, split between the frame and the shell, it left the bearing a little play, so the seat is now 52.0 mm, the race's own size. The seat coupon is one piece, so it can't show the split: check the play in the frame and shell themselves.
-- **Trunnion:** +0.2 on the race's bore pressed on a hair too tight, so Rev 4 uses +0.1 (40.1 mm).
-
-The tube socket is unchanged from Rev 3, where it fitted as built (25.4 mm, `SOCK_BORE_R = 12.7`).
+Each coupon's `0` is the fit the built collective uses:
+- **Seat:** 52.0 mm, the race's own size. The frame and the shell split the seat between them, which the one-piece coupon can't show: check the play in the frame and shell themselves.
+- **Trunnion:** 40.1 mm, 0.1 over the race's bore.
+- **Tube socket:** 25.4 mm (`SOCK_BORE_R = 12.7`).
 
 ## Across the pivot axis
 
@@ -92,9 +89,9 @@ From the middle out, each side:
 
 ![Section on the pivot axis, from the front](renders/rev4_section_axis.png)
 
-The shell is a box over the lever: 75 mm long, 63 mm wide and 38 mm tall, from the pillow blocks' tops. It replaces Rev 3's two caps.
+The shell is a box over the lever: 75 mm long, 63 mm wide and 38 mm tall, from the pillow blocks' tops.
 
-- **Side walls:** solid, 9 mm thick. These are the caps. Each holds the bearing's upper half-seat and lip, and two of the cover's screw holes. Two M4 × 50 socket head screws per side go down through them from the top, each centred on the joint, heads down 13 mm counterbores, into M4 nuts in the pillow blocks (see [The joint](#the-joint)).
+- **Side walls:** solid, 9 mm thick. Each holds the bearing's upper half-seat and lip, and two of the cover's screw holes. Two M4 × 50 socket head screws per side go down through them from the top, each centred on the joint, heads down 13 mm counterbores, into M4 nuts in the pillow blocks (see [The joint](#the-joint)).
 - **Front, back and top walls:** 3 mm thick.
 - **Tube slot:** one clean opening in the front and top, the same outline as the frame's front wall below it (see [The joint](#the-joint)). It fits the lever closely: 2 mm clear of the socket boss, the lever's fairings, the down-stop pads and the hose clamp, measured in 3D, through their whole swing, 0° to 32°.
 - **Behind the hub:** solid, from 2 mm off the hub out to the side walls, the top and the back face, so the brake knob's seat, sunk into the top, bears straight into the walls. The brake strap's bay is under the seat (see [Brake](#brake)).
@@ -104,7 +101,7 @@ The shell is a box over the lever: 75 mm long, 63 mm wide and 38 mm tall, from t
 
 ![The USB side: the square cover over the bearing and the shell screws' nut slots](renders/rev4_hero.png)
 
-Square plates, 5 mm thick, on the pillow blocks' and the shell's side faces, centred on the pivot axis, over the bearing and the shell screws' nut slots. They're bevelled 45° all round, so each reads as one with the block and shell: the back on the plane of the frame's and shell's [back chamfer](#the-back), the front on the plane of the 0.8 mm chamfer on the pillow blocks' front corners, the top on the plane of the 0.8 mm chamfer on the shell's top edge, and the bottom the top's mirror image. The inside face is 74.4 mm tall and the outside face 64.4 mm. Each is held by four M3 × 12 countersunk screws, where the round covers had them, into M3 threads tapped right through the block's and the shell's 9 mm walls. The USB side's cover hides the strut's hex-key hole, so fit the anchor screw before the covers.
+Square plates, 5 mm thick, on the pillow blocks' and the shell's side faces, centred on the pivot axis, over the bearing and the shell screws' nut slots. They're bevelled 45° all round, so each reads as one with the block and shell: the back on the plane of the frame's and shell's [back chamfer](#the-back), the front on the plane of the 0.8 mm chamfer on the pillow blocks' front corners, the top on the plane of the 0.8 mm chamfer on the shell's top edge, and the bottom the top's mirror image. The inside face is 74.4 mm tall and the outside face 64.4 mm. Each is held by four M3 × 12 countersunk screws into M3 threads tapped right through the block's and the shell's 9 mm walls. The USB side's cover hides the strut's hex-key hole, so fit the anchor screw before the covers.
 
 - **Sensor cover:** the magnet sits in a pocket in its inside face (see [Sensor](#sensor)).
 - **Cable cover:** half of the USB cable's tunnel is a channel in its inside face (see [USB cable](#usb-cable)).
@@ -135,7 +132,7 @@ The frame and the shell meet on one flat plane through the pivot axis, which als
 
 ## Lever
 
-Two halves, split on the tube's plane (y = 0) rather than at the pivot axis as Rev 3: `lever_sensor` (−y) and `lever_cable` (+y). Each prints on its joint face with its trunnion up, so each trunnion is one round piece, printed the same way as the trunnion coupon that fitted the 6808.
+Two halves, split on the tube's plane (y = 0): `lever_sensor` (−y) and `lever_cable` (+y). Each prints on its joint face with its trunnion up, so each trunnion is one round piece, printed the same way as the trunnion coupon that fitted the 6808.
 
 - **Screws:** four M4 × 35 socket head cap screws run along the pivot axis through the hub, behind the bearings, on a 24.7 mm circle at ±50° from fore and aft. Each half has two heads and two nuts, diagonally opposite: the sensor half has the front-top and back-bottom heads, the cable half the other two. The heads sit in 7.5 mm counterbores 5 mm deep in the hub's end face, and the nuts in hex pockets in the other half's end face, a flat toward the axis. Each tip stands 1 mm past its nut, 3 mm inside the far end face.
 - **Walls:** the counterbores leave 1.55 mm of hub over them and the nut pockets 1.6 mm. The counterbores come within 0.05 mm of the bearing's shoulder without breaking into it.
@@ -156,14 +153,14 @@ Two halves, split on the tube's plane (y = 0) rather than at the pivot axis as R
 
   ![The tube lock: head in the left boss, nut in the right](renders/rev4_tube_lock.png)
 
-- **Strength:** up and down at the grip, the main load, the two halves sit side by side, each carrying its share, and nothing crosses the joint. With Rev 3's split at the axis, each half alone had only about a fifth of the section's stiffness, and the joint had to carry the shear between them, about 3 N/mm at 100 N on the grip. A side load crosses the joint now instead: 20 N at the grip puts about 0.7 N/mm across it, which the dowels and the screws' clamp carry easily.
-- **Unchanged:** the outside, the bores, the fairings, the strut relief, the hose-clamp groove, the trunnions and the socket for the uncut 500 mm tube. The halves are mirror images, except the sensor's pocket in the sensor half's trunnion and the USB cable's relief in the cable half's (see [USB cable](#usb-cable)).
+- **Strength:** up and down at the grip, the main load, the two halves sit side by side, each carrying its share, and nothing crosses the joint. A side load crosses the joint: 20 N at the grip puts about 0.7 N/mm across it, which the dowels and the screws' clamp carry easily.
+- **Mirror images:** the halves are mirror images, except the sensor's pocket in the sensor half's trunnion and the USB cable's relief in the cable half's (see [USB cable](#usb-cable)).
 
 [![The lever exploded: the halves, dowels, screws and nuts](renders/rev4_lever_exploded.png)](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Base/renders/rev4_lever_exploded.html)
 
 **[▶ Open the interactive version](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Base/renders/rev4_lever_exploded.html)** (click the picture too): point at any part to see what it is ([the page](renders/rev4_lever_exploded.html), to download and open locally).
 
-**Fairing:** in place of Rev 3's 8 mm top gusset, a fairing 21 mm wide runs over the socket boss, and the same one mirrored runs under it. It starts at the hose-clamp groove's back edge. Its top is one straight line from the boss's top there to the hub, tangent to the hub's circle, so it runs into the hub without a corner. Its long top edges are rounded 3 mm.
+**Fairing:** a fairing 21 mm wide runs over the socket boss, and the same one mirrored runs under it. It starts at the hose-clamp groove's back edge. Its top is one straight line from the boss's top there to the hub, tangent to the hub's circle, so it runs into the hub without a corner. Its long top edges are rounded 3 mm.
 
 **Strut relief:** the strut's cylinder sits on the base end, and from 28° up its end comes in under the front of the hub. A shallow relief in the hub's underside lets it by, 1.5 mm clear all the way to the stop: 2.65 mm deep at most, 11.6 mm wide, centred on the tube's plane. It's cut by the cylinder swung about the collar's pin as the lever sees it, so it's smooth, with no facets. It's under the lever, away from the brake's felt.
 
@@ -200,9 +197,9 @@ The chip stands inside the bearing's retaining lip. The magnet, a 6 × 2.5 mm di
 
 The cable leaves on the right-hand (USB) side and faces the front.
 
-- **The bend:** it comes along the axis and turns toward the front on an 18 mm radius, about four times its 4.6 mm thickness (Rev 3: 6 mm). The bend starts inside the axial bore and ends just past the trunnion, inside the bearing's retaining lip.
+- **The bend:** it comes along the axis and turns toward the front on an 18 mm radius, about four times its 4.6 mm thickness. The bend starts inside the axial bore and ends just past the trunnion, inside the bearing's retaining lip.
 - **The relief:** where the bend would rub the trunnion's end, a pie-shaped relief flares the bore's mouth. It's 4.8 mm deep at the bore and runs out 14 mm from the axis, well inside the bearing. The bend stays put while the trunnion turns under it, so the relief spans the cable's way out over the whole travel, 0° to 32°, and 1° past each end. Its sides are round, the cable's own section. The cable clears the turning trunnion by 0.5 mm all the way.
-- **The tunnel:** from the lip, the cable runs straight forward in a round tunnel 5 mm across, 1.3 mm out from the pillow block's face. Half of it is a groove in the block's and the shell's outer faces, half a channel in the cable cover. It leaves through the cover's front bevel. Lay the cable in the groove and the cover goes on over it, so it can go on over a cable that's already through the lever, as Rev 3's does. The groove leaves 1.1 mm of block to the nearest shell screw's hole, and the cover 1.2 mm over the channel.
+- **The tunnel:** from the lip, the cable runs straight forward in a round tunnel 5 mm across, 1.3 mm out from the pillow block's face. Half of it is a groove in the block's and the shell's outer faces, half a channel in the cable cover. It leaves through the cover's front bevel. Lay the cable in the groove and the cover goes on over it, so it can go on over a cable that's already through the lever. The groove leaves 1.1 mm of block to the nearest shell screw's hole, and the cover 1.2 mm over the channel.
 
 The trunnions end flush with the bearings so the cable can turn inside the lip: that's what lets the covers be 5 mm.
 
@@ -212,19 +209,19 @@ The trunnions end flush with the bearings so the cable can turn inside the lip: 
 
 A rigid printed strap wraps the back of the hub between the up-stop lugs, from 54° below the axis to 42° above it, and its felt from 52° below to 40° above. It's 18 mm wide and 8 mm deep, lined with 1.5 mm felt. At the bottom the band turns into an arm that runs forward under the hub, through the up-stop pad's slot, to the hinge, just behind the strut's clevis. At the top it runs on under the head, its end cut off level with the head's face, 3 mm under the bay's ceiling. The head is solid, with an M5 nut in it. The knob sits on top of the shell and draws the head up and forward, so the strap swings about its hinge and the felt clamps the hub.
 
-- **The pull:** the knob's M5 × 35 bolt leans 30° forward from vertical, which gives it 59 mm of leverage about the hinge. A vertical bolt would get 31 mm (12 with the hinge where it first was, behind the hub), and would stretch and bend the strap more than close it. 30° is as far as it can lean with the seat sunk into the shell's top and 2 mm or more of shell between the seat and the hub.
+- **The pull:** the knob's M5 × 35 bolt leans 30° forward from vertical, which gives it 59 mm of leverage about the hinge. A vertical bolt would get 31 mm, and would stretch and bend the strap more than close it. 30° is as far as it can lean with the seat sunk into the shell's top and 2 mm or more of shell between the seat and the hub.
 - **Gussets:** the head is one solid gusset, from the band 12° above the axis up to its top end, front and back, out to where the bolt pulls. The arm runs from the band's bottom 12° forward to the hinge, with a gusset under it down to the knuckle's bottom. Neither end is a thin tab.
-- **Where the hinge is:** under the hub, at x = 5, z = −40, just behind the strut clevis's cheeks, as far forward as it fits. The strap's swing presses each bit of felt in proportion to the hinge's distance from the felt's radius through it. With the hinge forward under the hub, that's even along the felt: its bottom end gets half the pressure of its middle, against a tenth with the hinge behind the hub, where it first was. And the knob's bolt passes further from the hinge, so it gets more leverage.
+- **Where the hinge is:** under the hub, at x = 5, z = −40, just behind the strut clevis's cheeks, as far forward as it fits. The strap's swing presses each bit of felt in proportion to the hinge's distance from the felt's radius through it. With the hinge forward under the hub, that's even along the felt: its bottom end gets half the pressure of its middle. And the knob's bolt passes further from the hinge, so it gets more leverage.
 - **The hinge:** the pin, an M4 × 50 socket head, goes through both pillow blocks, a web inside each, and the strut clevis's back block. Behind the clevis's cheeks the block is cut down to a 6 mm rib, 2 mm under the hub like the rest of it. The strap forks round the rib into two 4.5 mm cheeks, and each runs on the pin between the rib and a web, 1.5 mm clear of both. Its arm runs through the up-stop pad's slot, 0.5 mm clear either side. The slot guides it, so the strap stays at least 1.5 mm off each lug (2 mm when centred). The pin's head is in a counterbore on the USB (+y) side, and its nut in a hex pocket on the sensor (−y) side, both below the side covers.
 - **The nut:** it drops into a slot in the head from the strap's +y side. The bolt holds it there, and its pull bears it on the slot's face. A lead-in in the head's face guides the bolt's tip onto it.
 - **The knob's seat:** sunk into the shell's top, square to the bolt. There's 4 mm of shell under it, then the strap's bay.
-- **The spring, if you want one:** the knob has a 10.6 mm pocket, 7 mm deep, in its underside. Without a spring, the knob sits on its seat and pulls the strap directly. With one (10 mm OD, 10 to 15 mm free length, such as Rev 3's friction knob used), the spring holds the knob off its seat and the knob sets the brake through it. The M5 × 35 keeps its full thread in the nut either way.
+- **The spring (optional; the built collective has none):** the knob has a 10.6 mm pocket, 7 mm deep, in its underside. Without a spring, the knob sits on its seat and pulls the strap directly. With one (10 mm OD, 10 to 15 mm free length), the spring holds the knob off its seat and the knob sets the brake through it. The M5 × 35 keeps its full thread in the nut either way.
 - **The bay:** 22 mm wide, out to the lugs' inner faces, in the frame and the shell. In the frame, the strap leans back on its own onto the bay's back wall, at 8.5°: far enough for the lever's hub to drop past the felt's top end, 1.6 mm clear. In the shell, the back of the bay is a ramp parallel to the bolt, 1 mm behind the head. As the shell goes on, the ramp meets the leaning strap's head and swings it forward onto the hub, so its nut lands on the bolt's axis.
 
-**Drag:** about 12.2 N·mm per newton of bolt tension with the lever moving up, and 18.2 moving down: the strap is self-energising by about 49%. It would lock itself only above a friction coefficient of about 1.5, and felt runs about 0.3. 18 N of tension gives the old shoe's 270 N·mm.
+**Drag:** about 12.2 N·mm per newton of bolt tension with the lever moving up, and 18.2 moving down: the strap is self-energising by about 49%. It would lock itself only above a friction coefficient of about 1.5, and felt runs about 0.3.
 - **Pressure along the felt:** it peaks 7° above the axis, and falls to half that at the felt's bottom end and 84% at its top. The felt below 38° under the axis now takes 11% of the grip (5% with the hinge behind the hub), the felt above 22° over it 20% (28%), and the middle 69%. The peak at 400 N is 1.0 MPa.
+- **Without the spring** (as built): the felt is the only give, so the brake goes from free to firm within about a turn of the knob.
 - **With the spring:** the brake's range is spread over about 10 turns of the knob, up to the spring's 20 N or so. Past that, the knob is down on its seat and the brake firms up.
-- **Without it:** the felt is the only give, so the brake goes from free to firm within about a turn.
 
 **Strength:** checked at 400 N of bolt tension, more than a hand gets out of an 18 mm knob (about 130–210 N at 0.3–0.5 N·m).
 - **Strap:** it prints on its side, so all its bending runs along its layers (35 MPa allowed). The band peaks at 18.5 MPa, the neck under the head at 21, the arm's cheeks at 20 and the arm behind them at 14.
@@ -281,11 +278,9 @@ The frame and the shell share one 45° chamfer plane each side. It runs from the
 
 ![Out of balance at the grip, against lever angle](renders/strut_balance_r4.png)
 
-Rev 3 was first built with the anchor at x = −12, z = −40.5, sized for a 40 N strut: the bottom of the range the 45 N strut is sold as. The 45 N strut as bought lifted the lever, by about 50 to 70 g at the grip.
+The anchor is at x = −9.5, z = −36.5, where the 45 N strut as bought balances the lever to within 3 g at the grip over the whole travel. The strut is 119 mm long at 0° and 140 mm at 32°, inside its 102–152 mm stroke.
 
-The anchor is now at x = −9.5, z = −36.5 (Rev 3's frame was updated to it too): 4 mm up and 2.5 mm back. The strut's line passes closer to the pivot, so it has less leverage. It now balances 45 N to within 3 g at the grip over the whole travel. The strut is 119 mm long at 0° and 140 mm at 32°, inside its 102–152 mm stroke.
-
-The strut is fitted cylinder down, as built: its cylinder (0.475 in, 12.07 mm, measured) on the anchor clevis, and its rod on the collar. The frame is cut 1.5 mm clear of the cylinder's sweep, through the front wall and over the clevis's front gussets.
+The strut is fitted cylinder down: its cylinder (0.475 in, 12.07 mm, measured) on the anchor clevis, and its rod on the collar. The frame is cut 1.5 mm clear of the cylinder's sweep, through the front wall and over the clevis's front gussets.
 
 | Strut force | Out of balance at the grip | Fix |
 |---|---|---|
@@ -297,11 +292,11 @@ The strut is fitted cylinder down, as built: its cylinder (0.475 in, 12.07 mm, m
 The collar still fine-tunes: 8 mm toward the pivot adds about 21 g of lift at the grip, and 8 mm away takes 21 g off.
 
 **The clevis:**
-- **Cheeks:** they're 6.5 mm round the eye (Rev 3: 8), so they stay 1.5 mm under the hub.
+- **Cheeks:** they're 6.5 mm round the eye, so they stay 1.5 mm under the hub.
 - **Back walls:** they run 2 mm under the hub into the up-stop pad. Behind the tab, from 1 mm past its round end, the gap between them is filled, so they print as one solid block with proper infill.
-- **Screw:** the strut's M4 × 16 still fits.
+- **Screw:** an M4 × 16 through the strut's eye.
 
-`python mk3_rev4.py --balance` prints the table and redraws the plot. It uses the balance model from Rev 3 (`mk3_rev3.py`): Rev 4's lever halves, the collar and half the strut behind the pivot, and an estimate of the head, grip, tube and cables in front of it (a 368 g head, a forward moment of about 195 g·m). The figures assume the strut gains 30 % in force from fully extended to fully compressed; the listing doesn't say, so the real curve may differ by a few grams. If your head is lighter than that, the strut will still lift a little. Slide the collar away from the pivot, or add ballast.
+`python mk3_rev4.py --balance` prints the table and redraws the plot. It uses the balance model in `mk3_rev3.py`: the lever halves, the collar and half the strut behind the pivot, and an estimate of the head, grip, tube and cables in front of it (a 368 g head, a forward moment of about 195 g·m). The figures assume the strut gains 30 % in force from fully extended to fully compressed; the listing doesn't say, so the real curve may differ by a few grams. If your head is lighter than that, the strut will still lift a little. Slide the collar away from the pivot, or add ballast.
 
 ## The strut
 
@@ -350,7 +345,7 @@ The collar still fine-tunes: 8 mm toward the pivot adds about 21 g of lift at th
 - **Lever dowels:** four, standing on end.
 - **Brake strap:** on its side, the nut's slot up. Its bending then runs along the layers. No supports.
 - **Side covers:** outer face down. The magnet's pocket and the cable's channel open upward, and the 45° ends lean out at 45°, so no supports.
-- **Knob:** underside down, the hex pocket open at the top. Reprint it if you have Rev 3's: its floor is now 11 mm up, and it has a pocket underneath for the spring.
+- **Brake knob** (`brake_knob.stl`): underside down, the hex pocket open at the top. The pocket underneath is for the optional spring.
 - **Drill guide** (`drill_guide.stl`, a tool, print once): stand it on its closed end, so the bore builds straight up.
 - **Strut collar** (`strut_collar.stl`): stand it on the end away from the strut, so the bore builds straight up and the web's slope is under 30°. The strut end is flat too (the web is flush with the ring there), so it stands on either end.
 
@@ -370,7 +365,7 @@ The collar still fine-tunes: 8 mm toward the pivot adds about 21 g of lift at th
    ![The lever going in past the leaning brake strap](renders/rev4_brake_lever_in.png)
 
 6. **Shell on:** lower it straight down over the lever and the strap, so the grid's pyramids drop into their sockets. If the strap has leaned back, the ramp at the back of the shell's bay meets its head 8 mm before the shell is down and swings it forward. Fit the shell's four M4 × 50 socket head screws into the nuts and tighten them evenly.
-7. **Knob:** if you're using the spring, drop it into the pocket in the knob's underside. Drop the M5 × 35 bolt into the knob's hex pocket, head down. Set the knob in its seat and screw the bolt down into the strap's nut. With the shell on, the strap can lean back only 1.2°, which leaves its nut 0.8 mm off the bolt's axis, and the lead-in in the head takes up 2 mm. Then set the drag.
+7. **Brake knob:** if you're fitting the optional spring, drop it into the pocket in the knob's underside. Drop the M5 × 35 bolt into the knob's hex pocket, head down. Set the knob in its seat and screw the bolt down into the strap's nut. With the shell on, the strap can lean back only 1.2°, which leaves its nut 0.8 mm off the bolt's axis, and the lead-in in the head takes up 2 mm. Then set the drag.
 8. **Strut's anchor end:** fit the gas strut's cylinder end into the anchor clevis with its M4 × 16, tightening it with a 2.5 mm hex key through the hole in the USB-side pillow block. Do this before the covers: the cable cover hides that hole.
 9. **Covers:** glue the magnet into the sensor cover's pocket, pushed to the bottom. Lay the USB cable into its groove in the USB-side pillow block and shell, push the cable cover on over it, and screw both covers down (M3 × 12).
 10. **Tube:** don't cut it. It's drilled for the tube lock and notched at its bottom end, the notches 13 mm wide and at least 4 mm deep, in line with the hole, where the axial cable bore crosses its wall, so the cables can get in (see [Drilling the tube](#drilling-the-tube-the-drill-guide)). Slide it into the socket, 63.3 mm deep, and tighten the hose clamp in its groove, with the head on top. Push the cables to one side of the tube's centre line, drop an M4 nut into the hex pocket in the right (USB, +y) boss, and push the tube lock's M4 × 35 through from the left (sensor, −y) boss, past the cables. Snug it into the nut; don't crush the tube.
@@ -386,7 +381,7 @@ All from [MonsterBolts](https://monsterbolts.com/), in packs of 10: black-oxide 
 |---|---|---|---|
 | Lever halves | M4 × 35 socket head cap, along the pivot axis through the hub, two from each end, heads in 7.5 mm counterbores | M4 nut in a hex pocket in the other half's end face | 4 |
 | Tube lock | M4 × 35 socket head cap, across the lever through the bosses over the down-stop pads and the tube's centre line, head in a 7.5 mm counterbore on the left (−y) side, 0.5 mm under the face | M4 nut in a hex pocket in the right (+y) boss, 0.5 mm under the face | 1 |
-| Shell | M4 × 50 socket head cap, from the top, down 13 mm counterbores, centred on the joint | M4 nut slid into a slot in the block's outer face, under the side cover | 4 |
+| Shell | M4 × 50 socket head cap, from the top, down 13 mm counterbores, centred on the joint | M4 nut slid into a slot in the block's outer face, under the side cover; the hole runs on 4 mm past the tip | 4 |
 | Side covers | M3 × 12 countersunk, from the cover's outer face | M3 thread tapped through the block or the shell's side wall | 8 |
 | AS5600 sensor board | M2 × 8 Phillips flat head (DIN 965), through the board's corner holes | 1.8 mm pilot, 11.9 mm deep, in a post in the sensor pocket, tapped M2 or self-tapped | 4 |
 | Brake | **M5 × 35 hex-head bolt**, head on the floor of the knob's hex pocket | M5 nut in the slot in the brake strap's head | 1 |
@@ -424,13 +419,13 @@ Between them, these label every screw and nut in the base:
 
 | Part | Qty | Notes |
 |---|---|---|
-| **6808-2RS thin-section ball bearing (40 × 52 × 7)** | 2 | new for Rev 4 |
+| **6808-2RS thin-section ball bearing (40 × 52 × 7)** | 2 | |
 | X AUTOHAUX 6" 45 N gas strut | 1 | [Amazon B0CY267GFY](https://www.amazon.com/dp/B0CY267GFY), two for $13.69: see [The strut](#the-strut) |
 | 25 × 23 mm carbon tube, 500 mm | 1 | roll-wrapped; used uncut |
 | Worm-drive hose clamp, about 25–40 mm | 1 | on the socket's mouth |
-| Compression spring, 10 mm OD, 10–15 mm free length | 1 | optional, for the brake knob |
 | M5 × 35 hex-head bolt | 1 | stainless, from MonsterBolts with the screws |
 | Felt, 1.5 mm, 16 × 51 mm | 1 | on the brake strap |
+| Compression spring, 10 mm OD, 10–15 mm free length | 1 | optional, under the brake knob; the built collective has none |
 | AS5600 sensor board ([`PCB/AS5600`](../PCB/AS5600/README.md)) and a 1:N JST SR jumper (A04SR04SR30K152B) | 1 | with a 6 × 2.5 mm diametric magnet (Radial Magnets 9049) |
 
 ## Notes
@@ -440,6 +435,6 @@ Between them, these label every screw and nut in the base:
   - **The brake's clearances,** measured as distances, not overlaps: through the whole travel, the strap stays 1.5 mm off the lever, the felt 0.02 mm off the hub, and the knob 6.4 mm or more off the lever; the strap is 0.5 mm off the pad's slot either side, and 1 mm off the shell's ramp.
   - **The assembly order:** the strap set down into the frame, leaning back; the lever lowered past it; the strap swung onto the hub; the shell lowered over both, its ramp swinging the strap forward.
   - **The openings' clearance:** the true 3D distance from the frame's front wall and the shell's front and top walls to the lever's halves, the hose clamp and the tube, every 0.25° from 0° to 32°, then every 0.02° round each wall's closest passes. None is under 2 mm. `--openings` runs this one alone.
+- **Screw depth:** `python check_screw_depth.py` runs a thin probe down every screw's hole, past its tip, with the lever at 0° to 32°. Every hole runs at least 3 mm clear past its screw's tip: the shell's M4 × 50s 4.0 mm, the covers' M3 × 12s 3.2 mm, the lever's M4 × 35s 4.0 mm, the AS5600's M2 × 8s 6.1 mm, and the rest go right through.
 - **Chamfers:** The shared chamfer step (`mk3_rev3.chamfer_edges`) once returned a valid frame with the down-stop pillars missing. `mk3_rev4.py`'s version refuses any set of chamfers that takes off more than chamfers could; the strut collar, which still uses the shared one, was checked and lost nothing.
-- **Brake feel:** untested. The felt patch is 16 × 51 mm, and the drag per newton of bolt tension is worked out for felt on PETG at μ = 0.3. Fit the spring if the knob is too touchy without it.
-- **Balance:** see [Balance](#balance). The lever is about 68 cm³ lighter than Rev 3's, mostly near the pivot, and that makes almost no difference: its load at 0° is 1.998 N·m against Rev 3's 1.996.
+- **Brake drag:** worked out for the 16 × 51 mm felt patch on PETG at μ = 0.3 (see [Brake](#brake)).
