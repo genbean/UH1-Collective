@@ -25,7 +25,7 @@ Measured from the panel's back (its face is 2.5 mm in front):
 | Stick | Measured 0.085" (2.16 mm) across, its tip 0.320" (8.13 mm) off the panel's face: 14.63 mm from the switch's mounting face |
 | Switch | Its 11 mm body comes through the panel's 13.5 mm hole, its front flush with the face (0.1 mm proud) |
 | Board | Its front on the four bosses, 4.0 mm behind the panel's back; its back at 5.6. J1 ends at 8.5 and the switch's pins at 7.2. The neck is cut to 13.5 there (`HAT_DEPTH` in `../huey_head_r5.py`) |
-| Bosses | Four, 5 mm across, on the board's 17 mm square, part of the panel. Each has a 1.6 mm pilot down to 0.42 mm (the first layer) short of the face, 1.0 mm past an M2 × 8's tip |
+| Bosses | Four, 5 mm across, on the board's 17 mm square, part of the panel. Each has a 2.0 mm pilot down to 0.42 mm (the first layer) short of the face, 1.0 mm past an M2 × 8's tip |
 | Screws | M2 × 8 countersunk, from behind through the board. Each has 5.1 mm of thread in its boss and the panel |
 
 The board's outline, holes and parts come from `PCB/SearchHat/SearchHat_Rev1.0_mech.json`, which the board's generator writes, so the panel's bosses always match the board.

@@ -760,14 +760,15 @@ TACT = (TRIG_X[1] - LUG - 0.6 - 3.15, PIVOT[1] - 9.0)   # (x, z) of the switch's
 TACT_POCKET = (6.3, 8.0)              # (x, z): the 6 mm body, and along z its leg rows (6.5 apart, kinks 7.8 across)
 LEG_SLOTS = (2.6, 4.0, 2.95)          # the legs' slots through the floor: from and to |z| off the centre, and |x|
 FLOOR, WELL = 1.2, 4.5                # the pocket's floor, and the well behind it for the legs and solder joints
-SPRING = (TACT[0] - 6.3, TACT[1] + 2.0)   # (x, z) of the return spring, beside the switch
-SPRING_D = 4.2                        # spring pockets, for a pen spring up to 4 mm across
+SPRING = (TACT[0] - 6.55, TACT[1] + 2.4)  # (x, z) of the return spring, beside the switch: as far left and up as keeps
+                                      # 0.8 mm to the switch's pocket and the trigger's side, 0.6 to the face's step
+SPRING_D = 5.2                        # spring pockets, for a pen spring up to 5 mm across
 SPRING_DEPTH = (5.0, 3.0)             # pocket depths in the mount and in the trigger
-STOP_SCREW = (SPRING[0], TACT[1] - 2.6, 4.0)   # (x, z, length) of the pull stop: a kit M3 x 4 grub screw, in a
+STOP_SCREW = (TACT[0] - 6.3, TACT[1] - 2.6, 4.0)   # (x, z, length) of the pull stop: a kit M3 x 4 grub screw, in a
                                       # pilot through the arm (tap it M3), turned in from behind
 # Where the pull stop's tip meets the mount's face, a kit M2 x 8 countersunk screw sits flush, so the set screw bears on
 # steel and not on plastic: a 90 degree countersink (head, 0.2 mm clearance, and its depth) and an M2 pilot (tap it by hand)
-STOP_SEAT = (4.2, 1.6, 11.0)          # countersink diameter at the face, M2 pilot diameter, pilot depth from the face:
+STOP_SEAT = (4.2, 2.0, 11.0)          # countersink diameter at the face, M2 pilot diameter, pilot depth from the face:
                                       # 3 mm past the M2 x 8's tip (8.5, 0.5 past, was too shallow)
 MOUNT_Z0 = TACT[1] - TACT_POCKET[1] / 2 - 1.5   # the mount's bottom; near the neck it meets the knob
 KNOB_GAP = 1.0

@@ -65,7 +65,7 @@ Y_BB = Y_MF + BOARD_T                  # the board's back                       
 
 # ---- the panel
 HOLE_D = 13.5                          # the panel's hole: the body's corners are 11.9 mm across
-BOSS_D, PILOT_D = 5.0, 1.6             # M2 bosses, 1.6 mm pilots (tap M2 by hand, or let the screw cut it)
+BOSS_D, PILOT_D = 5.0, 2.0             # M2 bosses, 2.0 mm pilots (print about 1.7; the screw cuts its thread)
 PILOT_END = FACE + 0.42                # the pilots stop one first layer (0.42) short of the face: an M2 x 8's tip
                                        # reaches -1.1, so 1.0 mm to spare (1 mm short left 0.4, and the screws bottomed)
 M2_HEAD_D, M2_HEAD_H, M2_L = 3.8, 1.2, 8.0

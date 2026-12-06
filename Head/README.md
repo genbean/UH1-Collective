@@ -307,8 +307,8 @@ Every screw and nut is from [MonsterBolts](https://monsterbolts.com/), in packs 
 | Tube | M5 × 8 set screw, from the boss's front | the boss's printed M5 thread; the tip goes into the tube's front hole | 1 |
 | Trigger pivot | M3 × 25 countersunk, from the left lug's countersink | through the trigger, 8 mm into the right lug's printed thread | 1 |
 | Trigger pull stop | M3 × 4 set screw, from behind the trigger's arm | the arm's printed M3 thread; its tip meets the seat below (see [Setting the stop](#starter-trigger)) | 1 |
-| Pull stop seat | M2 × 8 Phillips flat head, head flush with the mount's face under the spring pocket | a 1.6 mm pilot (11 mm deep, 3 mm past the screw's tip) behind a 90° countersink, tapped M2 by hand | 1 |
-| SearchHat board | M2 × 8 Phillips flat head, from behind through the board | the four bosses on the lower panel's back: 1.6 mm pilots, the screw cuts its thread | 4 |
+| Pull stop seat | M2 × 8 Phillips flat head, head flush with the mount's face under the spring pocket | a 2.0 mm pilot (11 mm deep, 3 mm past the screw's tip) behind a 90° countersink, tapped M2 by hand | 1 |
+| SearchHat board | M2 × 8 Phillips flat head, from behind through the board | the four bosses on the lower panel's back: 2.0 mm pilots, the screw cuts its thread | 4 |
 | Friction collar | M4 × 12 countersunk, head 2 mm into one ear | M4 nut in the other ear's pocket | 1 |
 
 Every screw and nut to scale (the ruler is 50 mm):
@@ -333,7 +333,7 @@ The list for the whole collective, with part numbers and prices for the board, h
 | Screws and nuts | | See [Screws](#screws) |
 | O-ring, 24 mm ID × 2 mm (28 mm OD), nitrile (FOCMKEAS, [Amazon B0BWWBTL4N](https://www.amazon.com/dp/B0BWWBTL4N), 50 for $6.89) | 4 | Two in the grip's bore, one in the friction collar, one in the ceiling's groove. See [The grip floats on O-rings](#the-grip-floats-on-o-rings) |
 | Bivar SRS-4-4MM spacers (Digi-Key SRS-4-4MM-ND) | 4 | Between the rear wall and the HeliSR board |
-| Pen spring, up to 4 mm across | 1 | The trigger return (cut to about 13 mm) |
+| Pen spring, up to 5 mm across | 1 | The trigger return (cut to about 13 mm) |
 | AS5600 sensor board ([`../PCB/AS5600`](../PCB/AS5600/README.md)) and a 1:N JST SR jumper (A04SR04SR30K152B) | 1 | The throttle's; a 6 × 2.5 mm diametric magnet (Radial Magnets 9049) goes in the shaft's cap |
 | APEM 639H/2 toggle, ON-OFF-ON (Digi-Key 679-1223-ND) | 2 | LDG LT EXT / RETR and SL ON / STOW (IN3–IN6) |
 | APEM 637H/2 toggle, (ON)-OFF-(ON) (Digi-Key 679-1219-ND) | 1 | GOV RPM INCR / DECR (IN1, IN2) |
@@ -352,7 +352,7 @@ With the lower panel off, everything inside the box goes in through its open fro
 1. **Clean up and fit:**
    1. Remove the supports.
    2. Test-fit the tube in its bore and ream the bore to a press fit (see [Printing](#printing)).
-   3. Tap the pull stop seat's 1.6 mm pilot M2 by hand. Every M3 and M5 thread is printed.
+   3. Tap the pull stop seat's 2.0 mm pilot M2 by hand. Every M3 and M5 thread is printed.
 2. **Pinion:** shoulder down, put it up through the neck and slide it sideways into its pocket, toward the right and back, until its hex hole lines up under the web's bore.
 3. **Magnet shaft:**
    1. Glue the magnet into its cap.
@@ -369,7 +369,7 @@ With the lower panel off, everything inside the box goes in through its open fro
    3. Lay the leads in the groove under the mount, along to the right-hand lug. Tin their ends so they're stiff, and push them up the hole at the groove's end. The hole runs straight into the box, about 60 mm. Run a 3.5 mm drill bit through it by hand first, from the groove's end, to clear any printing sag: its top end comes out right against the rear wall's inside, so a bit can't go in straight from the box side. The leads come out there and run up along the rear wall.
    4. Screw the M2 × 8 countersunk into the pull stop's seat, its head flush with the mount's face.
    5. Turn the M3 × 4 set screw into the trigger's arm from behind, until it's flush with the arm's front.
-   6. Drop the return spring into its pocket in the mount. Any pen spring up to 4 mm across will do; trim it to about 13 mm if it's long.
+   6. Drop the return spring into its pocket in the mount. Any pen spring up to 5 mm across will do (the pockets are 5.2 mm); trim it to about 13 mm if it's long.
    7. Slide the trigger in from behind between the lugs, pressing the spring in. Fit the M3 × 25 countersunk pivot from the left, through the trigger, into the right-hand lug.
    8. Set the stop: see [Setting the stop](#starter-trigger).
 7. **Tube:**

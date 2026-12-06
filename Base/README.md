@@ -181,7 +181,7 @@ The AS5600 sensor board ([`PCB/AS5600`](../PCB/AS5600/README.md)) sits in a squa
 - **The pocket:** 23.54 mm square (the board is 0.915 in, 23.24 mm, plus 0.15 mm a side) and 1.6 mm deep for the board. The board rests on two 1.6 mm ledges along its top and bottom edges.
 - **Behind the board:** 3.5 mm of space, opening into the 13 mm axial bore. The board's socket and the lead's plug sit in the bore, and the lead runs on down it to the tube.
 - **Orientation:** any way round.
-- **Holding it:** four M2 × 8 countersunk screws through the board's corner holes, which are on a 16.0 mm square. The posts are 16.26 mm apart across and 16.0 mm up and down; the board's 2.4 mm holes take the difference. They thread into 1.8 mm pilots, 11.9 mm deep, in four round posts that stand up from the floor behind the board to its back, each joined to the nearest ledge. Tap the pilots M2 by hand, or let the screws cut their own thread. The heads sit about 0.6 mm proud of the board, 1.4 mm short of the cover.
+- **Holding it:** four M2 × 8 countersunk screws through the board's corner holes, which are on a 16.0 mm square. The posts are 16.26 mm apart across and 16.0 mm up and down; the board's 2.4 mm holes take the difference. They thread into 2.0 mm pilots, 11.9 mm deep, in four round posts that stand up from the floor behind the board to its back, each joined to the nearest ledge. Tap the pilots M2 by hand, or let the screws cut their own thread. The heads sit about 0.6 mm proud of the board, 1.4 mm short of the cover.
 
   ![The sensor pocket's four M2 posts](renders/rev4_sensor_pocket.png)
 
@@ -383,7 +383,7 @@ All from [MonsterBolts](https://monsterbolts.com/), in packs of 10: black-oxide 
 | Tube lock | M4 × 35 socket head cap, across the lever through the bosses over the down-stop pads and the tube's centre line, head in a 7.5 mm counterbore on the left (−y) side, 0.5 mm under the face | M4 nut in a hex pocket in the right (+y) boss, 0.5 mm under the face | 1 |
 | Shell | M4 × 50 socket head cap, from the top, down 13 mm counterbores, centred on the joint | M4 nut slid into a slot in the block's outer face, under the side cover; the hole runs on 4 mm past the tip | 4 |
 | Side covers | M3 × 12 countersunk, from the cover's outer face | M3 thread tapped through the block or the shell's side wall | 8 |
-| AS5600 sensor board | M2 × 8 Phillips flat head (DIN 965), through the board's corner holes | 1.8 mm pilot, 11.9 mm deep, in a post in the sensor pocket, tapped M2 or self-tapped | 4 |
+| AS5600 sensor board | M2 × 8 Phillips flat head (DIN 965), through the board's corner holes | 2.0 mm pilot, 11.9 mm deep, in a post in the sensor pocket, tapped M2 or self-tapped | 4 |
 | Brake | **M5 × 35 hex-head bolt**, head on the floor of the knob's hex pocket | M5 nut in the slot in the brake strap's head | 1 |
 | Brake strap's hinge | M4 × 50 socket head cap, from the +y side, head in a counterbore | M4 nut in a hex pocket on the −y side | 1 |
 | Strut eyes | M4 × 16 countersunk: the anchor's head on the +y side, the collar's on the left (−y), where it also clamps the collar | M4 nut in the far cheek's pocket | 2 |
