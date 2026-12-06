@@ -1,4 +1,4 @@
-# Renders for the SEARCH CONT hat, Rev 4 (hat4_r5.py), in the style of renders/make_diagrams.py: parts on the light
+# Renders for the SEARCH CONT hat, Rev 4 (hat4_r5.py), in the style of docs/make_diagrams.py: parts on the light
 # gradient, a title over each.
 #
 # usage: render_hat4.py <out dir>          (needs numpy, manifold3d, pyvista and pillow, and huey_head_r5.py's packages)

@@ -1,93 +1,65 @@
-
 # Heli Collective
 
 A 3D-printed, desk-mounted collective for helicopter flight simulators, modelled on the UH-1 "Huey". It plugs into a PC by USB and shows up as an ordinary game controller, so any sim can use it.
 
-![The collective at the bottom of its travel](renders/HeliCollective_0deg.png)
+**Complete:** built, and every switch and axis works.
 
-- **The lever** is a 25 mm carbon-fibre tube in a printed base that screws to the desk. It pivots on two ball bearings, a gas strut balances the head's weight, and a knob sets the friction. It travels 32° to a fixed stop. The lever is two-thirds as long as the real one and starts level, so your hand rises about as far as on a real Huey (9.4 in against 9.25 in).
-- **The head** is the Huey's collective switch box: GOV RPM, landing light and search light toggles, the SEARCH CONT hat (an 8-way stick), the STOP REL button and the starter trigger. Under it, the twist-grip throttle turns 181° between two hard stops, idle and full open, and stays where you leave it.
-- **Sensors:** two AS5600 magnetic angle sensors, one for the lever in the base and one for the throttle in the head. There are no potentiometers to wear out.
-- **Electronics:** the HeliSR board, a small PCB that carries a Pro Micro, sits in the head. It reads 16 switch inputs, and the AS5600s over I²C on four sensor ports. Only the USB cable comes out of the base.
-- **Software:** the HeliSR firmware and a Windows app, HeliSR Configurator. The app flashes the board, assigns each switch position to a game button and calibrates the axes. Both are based on FreeJoy.
+![The collective at the bottom of its travel](docs/HeliCollective_0deg.png)
 
-**Interactive exploded views** (point at any part to see what it is): [the base](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Base/renders/rev4_exploded.html), [the base's lever](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Base/renders/rev4_lever_exploded.html), [the head](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Head/renders/HueyHeadR5_Exploded.html), [the head from behind](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Head/renders/HueyHeadR5_Exploded_Rear.html).
+- **Base:** a 25 mm carbon tube on a printed pivot with two ball bearings. A gas strut balances the head, a knob sets the friction, and the lever travels 32°, about as far at the hand as a real Huey's.
+- **Head:** the Huey's switch box: GOV RPM, landing light and search light toggles, the SEARCH CONT 8-way hat, STOP REL and the starter trigger. Under it, a twist-grip throttle turns 181° between idle and full-open stops.
+- **Sensors:** two AS5600 magnetic angle sensors, one on the lever and one on the throttle. There are no potentiometers to wear out.
+- **Electronics and software:** the HeliSR board, carrying a Pro Micro, sits in the head. HeliSR Configurator, a Windows app, flashes it, maps the switches to game buttons and calibrates the axes. Both are based on FreeJoy.
 
-More pictures: [from the side](renders/HeliCollective_side.png) and [at the 32° stop](renders/HeliCollective_32deg.png). [`renders/HeliCollective_Assembly.glb`](renders/HeliCollective_Assembly.glb) is the whole collective in 3D; it opens in Windows 3D Viewer or any glTF viewer.
+**See it:** [wiring guide](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/docs/wiring_guide.html) · exploded views of [the base](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Base/renders/rev4_exploded.html), [its lever](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Base/renders/rev4_lever_exploded.html), [the head](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Head/renders/HueyHeadR5_Exploded.html) and [the head from behind](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/Head/renders/HueyHeadR5_Exploded_Rear.html) (point at a part to name it) · [side view](docs/HeliCollective_side.png) · [at the 32° stop](docs/HeliCollective_32deg.png) · [3D model](docs/HeliCollective_Assembly.glb) (Windows 3D Viewer or any glTF viewer).
 
-## The parts
-
-Each folder has its own README with the details: how it works, printing, the parts it needs, assembly, and how to rebuild the files.
+## What's where
 
 | Folder | What's in it |
 |---|---|
-| [`Base/`](Base/README.md) | **MkIII base, Rev 4.** 73 mm (2.87 in) wide, the lever centred on the tube: the pivot on thin-section bearings, the split lever, a shell that encloses it, the gas strut, the brake behind the hub, the stops and the collective's AS5600. Ready-to-print STLs, fit-test coupons, a STEP assembly, renders with every screw labelled, and the scripts that make them. |
-| [`Head/`](Head/README.md) | **Huey head, Rev 5.** The switch box in one print, cut to the real UH-1 panels' dimensions, with the throttle grip and its gears, the throttle's AS5600, the starter trigger and the search light hat, and a collision check (`check_r5.py`). STLs and scripts. The BOM lists it. |
-| [`PCB/HeliSR/`](PCB/HeliSR/README.md) | **HeliSR Rev 4.0 board.** Sixteen switch inputs, and four I²C ports for the AS5600s, through a PCA9546A switch, in place of the analog inputs. KiCad files, Gerbers, connector pinouts and the assembly order. |
-| [`PCB/AS5600/`](PCB/AS5600/README.md) | **AS5600 sensor board Rev 1.0.** The AS5600 on a 23.24 mm square board that fits the base and head, read through a 6 × 2.5 mm diametric magnet, with a JST SH socket on the back that takes a 1:N jumper straight from a HeliSR AX port. Nothing to modify. KiCad files, Gerbers and how to build it. |
-| [`PCB/SearchHat/`](PCB/SearchHat/README.md) | **SearchHat Rev 1.0: the SEARCH CONT hat's breakout board.** An ALPS RKJXM1015004 8-direction stick switch on a 22 × 29 mm board that screws to the lower panel's back, with a JST SH socket or wire pads. KiCad files, Gerbers, the pinout and how to build it. |
-| [`BOM/`](BOM) | **The bill of materials for the whole collective:** [`Heli_Collective_BOM.xlsx`](BOM/Heli_Collective_BOM.xlsx): every part to buy, with part numbers, where it goes, where to buy it, how many and the price, and a sheet of the printed parts. [`tools/make_bom.py`](tools/make_bom.py) rewrites it (and checks the board's parts against the board file). |
-| [`Software/`](Software/README.md) | **HeliSR firmware and HeliSR Configurator**, with their documentation in [`Software/docs/`](Software/docs) and example profiles, including one for this collective. |
-| [`renders/`](renders) | Pictures and a 3D model of the complete collective: head Rev 5 on base Rev 4. [`Base/make_renders_r4.py`](Base/make_renders_r4.py) builds them, and base Rev 4's renders, exploded view and screw chart. [`make_diagrams.py`](renders/make_diagrams.py) draws the head's exploded views, screw maps and screw chart from that model. |
+| [`Base/`](Base/README.md) | The pivot base: STLs, fit-test coupons, assembly, screws, balance and brake. |
+| [`Head/`](Head/README.md) | The switch box, throttle grip, trigger and SEARCH CONT hat: STLs, assembly and wiring of the switches. |
+| [`PCB/HeliSR/`](PCB/HeliSR/README.md) | The main board: Gerbers, parts, assembly order and pinouts. |
+| [`PCB/AS5600/`](PCB/AS5600/README.md) | The angle sensor board (two needed): Gerbers and assembly. |
+| [`PCB/SearchHat/`](PCB/SearchHat/README.md) | The SEARCH CONT hat's board: Gerbers, pinout and assembly. |
+| [`Software/`](Software/README.md) | HeliSR firmware and HeliSR Configurator, their guides and the UH-1 profile. Download the installer from [Releases](https://github.com/genbean/UH1-Collective/releases). |
+| [`BOM/`](BOM) | [`Heli_Collective_BOM.xlsx`](BOM/Heli_Collective_BOM.xlsx): every part to buy, with part numbers, sellers, quantities and prices, and the list of printed parts. |
+| [`docs/`](docs) | The wiring guide and the pictures and 3D model of the whole collective. |
+
+Each folder's README covers printing, parts, assembly and how to rebuild its files. The STLs are ready to print; you need Python only to change the CAD.
 
 ## What you need
 
-The full list, with quantities, part numbers, links and prices, is the [BOM spreadsheet](BOM/Heli_Collective_BOM.xlsx). In outline:
+The [BOM](BOM/Heli_Collective_BOM.xlsx) has the full list. In short:
 
-**Electronics**
-- The HeliSR Rev 4.0 PCB: send [`HeliSR_Rev4.0_Gerbers.zip`](PCB/HeliSR/HeliSR_Rev4.0_Gerbers.zip) to any PCB maker (2 layers, 39.3 × 33.6 mm).
-- The SearchHat Rev 1.0 PCB, for the SEARCH CONT hat: send [`SearchHat_Rev1.0_Gerbers.zip`](PCB/SearchHat/SearchHat_Rev1.0_Gerbers.zip) the same way (2 layers, 22 × 29 mm). Its ALPS switch and JST socket are in the BOM.
-- The parts that solder onto the HeliSR board, all from Mouser: the BOM lists them with their board positions.
-- A **5 V / 16 MHz Pro Micro** (ATmega32U4). This build uses a USB-C clone; the 3.3 V / 8 MHz version isn't supported.
-- Two AS5600 sensor boards: send [`AS5600_Rev1.0_Gerbers.zip`](PCB/AS5600/AS5600_Rev1.0_Gerbers.zip) the same way (2 layers, 23.24 mm square). Each takes an AS5600 chip, two 1206 capacitors and a JST SH socket, and goes with a 6 × 2.5 mm diametric magnet; all from Digi-Key.
-- JST SR 1.0 mm cables for the board (the sensors' are **1:N** 4-pin jumpers), a 4-core ribbon to lengthen the base sensor's, and a USB-A to USB-C cable. The USB cable runs up through the base and the tube and is spliced inside the head; the BOM's notes explain how.
-
-**Head**
-- Four APEM 600H toggle switches, a Same Sky PB4 push button a TE 6 × 6 mm tact switch for the starter trigger, and an ALPS RKJXM1015004 8-way stick switch for the SEARCH CONT hat.
-- Four 24 × 2 mm nitrile O-rings, which the throttle grip turns on, a pen spring and four 4 mm board spacers.
-
-**Base**
-- Two 6808-2RS thin-section ball bearings (40 × 52 × 7 mm), a 6 in (152 mm), 45 N gas strut with eyelet ends, and a 25 × 23 mm roll-wrapped carbon tube, 500 mm long, used whole.
-
-**Screws, consumables and tools**
-- Every screw and nut comes from MonsterBolts in packs of 10, about $23 in all: black-oxide hex socket screws, M2 Phillips flat heads, a stainless M5 hex bolt and plain steel nuts. The BOM and each part's README list them.
-- Grease for the bearings and the O-rings, CA glue, hot glue and blue thread-locker; M2, M3, M4 and M5 taps, and 4 mm and 5.2 mm drills for the tube; a soldering iron that can handle 1.0 mm pitch SMD parts.
-
-**Printing and a PC**
-- An FDM printer with about 180 mm of build height. The tallest part, the throttle grip, is 173 mm printed upright. The head's panel labels are white, printed in a second filament for the first three layers (an AMS, or a filament change).
-- A PC with 64-bit Windows 10 or 11 to set the board up. After that it's a standard USB game controller.
-- Python, only if you change the CAD. The STLs are ready to print, and each part's README lists what its scripts need.
+- **PCBs:** HeliSR, two AS5600 boards and the SearchHat, from the Gerber zips in [`PCB/`](PCB) (all 2-layer), and their parts from Mouser and Digi-Key.
+- **A 5 V / 16 MHz Pro Micro** (ATmega32U4). The 3.3 V / 8 MHz version isn't supported.
+- **Switches:** four APEM toggles, a Same Sky PB4 push button, a TE 6 × 6 mm tact switch and an ALPS RKJXM1015004 8-way stick.
+- **Base hardware:** two 6808-2RS bearings, a 6 in 45 N gas strut and a 25 × 23 × 500 mm carbon tube.
+- **Cables:** JST SR 1.0 mm jumpers, a 4-core ribbon and a USB-A to USB-C cable.
+- **Screws:** all from MonsterBolts, about $23.
+- **Tools:** M2–M5 taps, 4 mm and 5.2 mm drills, a soldering iron for 1.0 mm pitch SMD parts, grease, CA glue, hot glue and blue thread-locker.
+- **Printer:** an FDM printer with 180 mm of build height, and a second filament for the white panel labels.
+- **PC:** 64-bit Windows 10 or 11 to set the board up. After that it's a standard USB game controller.
 
 ## Build order
 
-Each step points to the README that covers it. [`Wiring_Guide.html`](Wiring_Guide.html) has every connector's pins and where each wire goes, with drawings of the three boards and the switches.
-
 1. **Order the parts** from the [BOM](BOM/Heli_Collective_BOM.xlsx), and the PCBs from the Gerbers.
-2. **Print the fit-test coupons first**, with the filament and settings you'll use, and try them on your carbon tube, bearings, sensor boards and printed lever dowels: [the base's coupons](Base/README.md#fit-test-coupons) (the 6808 bearing fits, the lever's dowel holes and the tube socket), and the head's O-ring and sensor seat coupons (printed as in [Head, Printing](Head/README.md#printing)). If a fit is off, change its setting in the script and rebuild the STLs.
+2. **Print the fit-test coupons** with the filament and settings you'll use, and try your bearings, tube, sensor boards and dowels in them: [the base's](Base/README.md#fit-test-coupons) and [the head's](Head/README.md#printing). If a fit is off, change its setting and rebuild the STLs.
 3. **Build the HeliSR board** ([assembly order](PCB/HeliSR/README.md#assembly-order)) and fit the Pro Micro.
-4. **Flash and test it** with HeliSR Configurator: the [quick start](Software/docs/quick-start.md) goes from a bare Pro Micro to a working controller. Check every input now, before it goes into the head. The app picks the HeliSR firmware for you.
-5. **Build the two AS5600 sensor boards** ([PCB/AS5600, Assembly](PCB/AS5600/README.md#assembly)), and make the base sensor's lead: a 1:N jumper cut in half with the ribbon spliced between, wire for wire.
-6. **Print and assemble the base** ([Base Rev 4, Assembly](Base/README.md#assembly)). The USB cable and the sensor lead go into the lever halves before you close them, the brake strap goes in before the lever, and the tube is drilled, notched and fitted at the end.
-7. **Print and assemble the head** ([Head, Assembly](Head/README.md#assembly)): the throttle parts, the starter trigger, the grip on the tube, the head pressed onto the tube, then the board, switches and panels.
-8. **Set the two AS5600s' ranges** in HeliSR Configurator's AS5600 helper ([AS5600 guide](Software/docs/as5600.md#setting-the-start-and-stop)): the collective on AX1, the throttle on AX4. The firmware writes each range to its sensor over I²C at every start-up and burns nothing, so it can be set again whenever you like.
-9. **Balance and set the friction** ([Base Rev 4, Balance](Base/README.md#balance) and [Brake](Base/README.md#brake)).
-10. **Load the UH-1 profile** in HeliSR Configurator, calibrate the axes, and bind the buttons in your sim ([Profiles](Software/docs/profiles.md#uh-1-collective-helisr-head)).
-
-## Status
-
-**Complete.** As of December 2026 the collective is fully built and working: **head Rev 5, base Rev 4, HeliSR Rev 4.0, the AS5600 sensor boards Rev 1.0 and the SearchHat Rev 1.0**, run by HeliSR firmware 1.0.1 and HeliSR Configurator 1.1.0.
-
-- **Switches:** every switch, the SEARCH CONT hat, STOP REL and the starter trigger read correctly.
-- **Axes:** the collective and the throttle both read through their AS5600s, with their ranges set in HeliSR Configurator.
-- **Software:** the firmware and HeliSR Configurator run on the built board, and the HeliSR Configurator program flashes, configures and calibrates it.
-
-The files in this repository are the ones the working collective was built from.
+4. **Flash and test it** with HeliSR Configurator ([quick start](Software/docs/quick-start.md)). Check every input before it goes into the head.
+5. **Build the two AS5600 boards** ([assembly](PCB/AS5600/README.md#assembly)) and the base sensor's lead.
+6. **Print and assemble the base** ([assembly](Base/README.md#assembly)).
+7. **Print and assemble the head** ([assembly](Head/README.md#assembly)). The [wiring guide](https://htmlpreview.github.io/?https://github.com/genbean/UH1-Collective/blob/main/docs/wiring_guide.html) shows where every wire goes.
+8. **Set the AS5600s' ranges** in HeliSR Configurator ([AS5600 guide](Software/docs/as5600.md#setting-the-start-and-stop)): the collective on AX1, the throttle on AX4.
+9. **Balance it and set the friction** ([balance](Base/README.md#balance), [brake](Base/README.md#brake)).
+10. **Load the UH-1 profile**, calibrate the axes and bind the buttons in your sim ([profiles](Software/docs/profiles.md#uh-1-collective-helisr-head)).
 
 ## Credits and licence
 
 - This repository is under the **GNU General Public License v3.0** ([LICENSE](LICENSE)), except where a folder says otherwise.
 - **The software in `Software/`** is under the **GNU GPL v3 or later**. It is a modified version of [FreeJoy](https://github.com/FreeJoy-Team/FreeJoy) and [FreeJoyConfiguratorQt](https://github.com/FreeJoy-Team/FreeJoyConfiguratorQt) by the FreeJoy team, ported to the Pro Micro, and isn't made or supported by them. [`Software/NOTICE.md`](Software/NOTICE.md) lists the changes and the third-party components.
-- **The original collective: Gazmac52.** This project grew out of [DIY Helicopter Collective Hall Effect](https://www.thingiverse.com/thing:5226353) by **Gazmac52** on Thingiverse, the "MkII" in this project's file names, licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Several components are borrowed from it: the head's throttle grip is built from its grip, modified (`Head/source/MkII-Grip-bore-relieved-25mm.stl`), the HeliSR board reads its switches through 74HC165 shift registers, as Gazmac52's board does, and the head and base are modelled in the MkII's coordinate frames.
-- **hotpretzel.** Some components are borrowed from [UH-1 Huey Helicopter Collective](https://www.thingiverse.com/thing:4284120) by **hotpretzel** on Thingiverse, licensed under [Creative Commons Attribution-NonCommercial](https://creativecommons.org/licenses/by-nc/4.0/). The head's faux throttle friction knob is built from hotpretzel's friction knob STL: its wheel profile and flutes were measured off it. So the knob, and the head body that carries it (`HueyHeadR5-Body.stl` and the script's `friction_knob()`), are for **non-commercial use only**, whatever the licence of the folder they're in.
-- **Font:** the panels' labels are cut from **Routed Gothic Narrow** by Darren Embry ([webonastick.com/routed-gothic](https://webonastick.com/routed-gothic/)), a digitized Leroy lettering template and the closest free match to the engraved lettering on the real UH-1 panels. It's bundled in [`fonts/routed-gothic/`](fonts/routed-gothic) under the [SIL Open Font License 1.1](fonts/routed-gothic/LICENSE.md), so the panels rebuild on any system.
-- **The real UH-1's dimensions:** **Kornskydiver**'s caliper photos of a real UH-1 head (2017) and **dcval**'s scaled drawing of its panels (2025), from the ED Forums thread [Huey Collective Measurements](https://forum.dcs.world/topic/152333-huey-collective-measurements/). Head Rev 5 is built to them. Copies are in [`Head/reference/`](Head/reference/README.md), with credit; they belong to their authors and aren't covered by this repository's licence.
+- **The original collective: Gazmac52.** This project grew out of [DIY Helicopter Collective Hall Effect](https://www.thingiverse.com/thing:5226353) by **Gazmac52** on Thingiverse, the "MkII" in this project's file names, licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The head's throttle grip is built from its grip, modified (`Head/source/MkII-Grip-bore-relieved-25mm.stl`), the HeliSR board reads its switches through 74HC165 shift registers as Gazmac52's board does, and the head and base are modelled in the MkII's coordinate frames.
+- **hotpretzel.** The head's faux throttle friction knob is measured off the friction knob in [UH-1 Huey Helicopter Collective](https://www.thingiverse.com/thing:4284120) by **hotpretzel** on Thingiverse, licensed under [Creative Commons Attribution-NonCommercial](https://creativecommons.org/licenses/by-nc/4.0/). So the knob, and the head body that carries it (`HueyHeadR5-Body.stl` and the script's `friction_knob()`), are for **non-commercial use only**, whatever the licence of the folder they're in.
+- **Font:** the panels' labels are cut from **Routed Gothic Narrow** by Darren Embry ([webonastick.com/routed-gothic](https://webonastick.com/routed-gothic/)), a digitized Leroy lettering template. It's bundled in [`Head/fonts/routed-gothic/`](Head/fonts/routed-gothic) under the [SIL Open Font License 1.1](Head/fonts/routed-gothic/LICENSE.md).
+- **The real UH-1's dimensions:** **Kornskydiver**'s caliper photos of a real UH-1 head (2017) and **dcval**'s scaled drawing of its panels (2025), from the ED Forums thread [Huey Collective Measurements](https://forum.dcs.world/topic/152333-huey-collective-measurements/). Copies are in [`Head/reference/`](Head/reference/README.md), with credit; they belong to their authors and aren't covered by this repository's licence.

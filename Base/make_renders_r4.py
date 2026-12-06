@@ -1,13 +1,13 @@
 """
 Renders for the MkIII base Rev 4, with the shared render helpers (make_renders_r3.py, as R), the diagram helpers in
-../renders/make_diagrams.py, and the parts' colours (COLOURS, as the earlier revisions had them).
+../docs/make_diagrams.py, and the parts' colours (COLOURS, as the earlier revisions had them).
     python make_renders_r4.py      -> renders/*.png (views, sections, screw maps, the exploded views and the screw chart),
                                       rev4_exploded.html and rev4_lever_exploded.html (the exploded views, a popup
                                       on each part: `python make_renders_r4.py exploded` makes only these),
                                       renders/MkIII_Rev4_Assembly.glb, and the complete collective with the head:
-                                      ../renders/HeliCollective_Assembly.glb, _0deg.png, _32deg.png, _side.png
+                                      ../docs/HeliCollective_Assembly.glb, _0deg.png, _32deg.png, _side.png
 The head comes from ../Head (its STLs and its hat script), apart from its bought parts, which only the collective GLB has.
-Run ../renders/make_diagrams.py after it: the head's diagrams read the head from that collective GLB.
+Run ../docs/make_diagrams.py after it: the head's diagrams read the head from that collective GLB.
 Needs cadquery, trimesh, manifold3d, pyvista and pillow.
 """
 import os
@@ -733,7 +733,7 @@ def head_parts():
 
 
 def collective(C):
-    """the head on base Rev 4: the collective's GLB and pictures in ../renders"""
+    """the head on base Rev 4: the collective's GLB and pictures in ../docs"""
     head = head_parts()
     glb({**scene(0.0, C), **head}, R.ALL_GLB)
     full = -m.SOCK_BOTTOM - v.r.TUBE_BOUGHT

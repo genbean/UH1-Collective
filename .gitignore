@@ -3,3 +3,6 @@ orders/
 # KiCad autosave backups and lock files
 *-backups/
 ~*.lck
+
+# Claude Code local settings and worktrees
+.claude/

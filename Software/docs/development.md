@@ -1,6 +1,6 @@
 # Development
 
-How the HeliSR software is put together, built and tested. [`PLAN.md`](../PLAN.md) has the design decisions and what each phase found; [`NOTICE.md`](../NOTICE.md) lists the changes from FreeJoy.
+How the HeliSR software is put together, built and tested. [`design-notes.md`](design-notes.md) has the design decisions and what each phase found; [`NOTICE.md`](../NOTICE.md) lists the changes from FreeJoy.
 
 ## Folders
 

@@ -4,7 +4,7 @@
 # Prices, USD, before shipping: from the Digi-Key and Mouser invoices (2026-10-23 to 2026-11-15) for the parts bought
 # there, with their tariffs as charged; otherwise Mouser, Amazon and OSH Park listings checked 2026-11-11, with Mouser's
 # US tariff estimate. Buy is the quantity used (whole packs where a seller sells only packs), so nothing extra is bought.
-# usage: python tools/make_bom.py [out.xlsx]     (any Python 3 with openpyxl)
+# usage: python BOM/make_bom.py [out.xlsx]     (any Python 3 with openpyxl)
 import os, re, shutil, sys, zipfile
 from openpyxl import Workbook
 from openpyxl.formatting.rule import FormulaRule

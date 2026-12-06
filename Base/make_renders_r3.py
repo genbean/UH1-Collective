@@ -3,8 +3,8 @@ MkIII base - shared render library (from base Rev 3's renderer; base Rev 3 itsel
 
 This is not a render script. make_renders_r4.py imports it as R for the drawing helpers: render() (pyvista, off
 screen, framed on a focus box, with anchors' pixel positions back), cut() (sections cut as closed solids with
-manifold3d), save(), load_glb(), hide(), and the paths of the collective's GLB and pictures in ../renders
-(ALL_GLB, TOP_OUT). It imports ../renders/make_diagrams.py (as d) for the callout layout and fonts, and the shared
+manifold3d), save(), load_glb(), hide(), and the paths of the collective's GLB and pictures in ../docs
+(ALL_GLB, TOP_OUT). It imports ../docs/make_diagrams.py (as d) for the callout layout and fonts, and the shared
 model (mk3_rev3, as r; Rev 1's mk3_pivot as m).
 Needs cadquery, numpy, trimesh, manifold3d, pyvista and pillow.
 """
@@ -19,13 +19,13 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(ROOT, "renders"))
+sys.path.insert(0, os.path.join(ROOT, "docs"))
 import mk3_rev3 as r                                    # noqa: E402  (cadquery)
 import make_diagrams as d                               # noqa: E402  (callout layout, fonts)
 
 m = r.m
 OUT = os.path.join(HERE, "renders")
-TOP_OUT = os.path.join(ROOT, "renders")
+TOP_OUT = os.path.join(ROOT, "docs")
 ALL_GLB = os.path.join(TOP_OUT, "HeliCollective_Assembly.glb")
 RED, EDGE = (214, 48, 39), (30, 30, 34)
 HW = ("hardware", "lever_screws", "strut_pins")

@@ -225,7 +225,7 @@ the collective's BOM, [`../../BOM`](../../BOM).
    net (see Checks).
 4. `verify_netlist_v4.py` checks the netlist against the reference board and input map kept in `tools/` for it, and
    against the PCA9546A datasheet's pinout, and writes the input map.
-5. `export_v4.py` writes `HeliSR_Rev4.0_Gerbers.zip` and the two renders. `tools/make_bom.py` (at the repo root) then rewrites the
+5. `export_v4.py` writes `HeliSR_Rev4.0_Gerbers.zip` and the two renders. `BOM/make_bom.py` then rewrites the
    BOM (it stops if the board's parts and its list disagree).
 
 ## Checks done on this revision

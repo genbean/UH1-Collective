@@ -38,7 +38,7 @@ The knob stands on top of the shell, leaning 30° forward; nothing sticks out be
 | | |
 |---|---|
 | `mk3_rev4.py` | the model. `python mk3_rev4.py` writes `stl/`, `stl/ref/` and `step/`; `--check` runs the interference, assembly and opening-clearance checks; `--openings` the openings' check alone; `--balance` the balance table and `renders/strut_balance_r4.png`; `--coupons` writes `stl/coupons/` |
-| `make_renders_r4.py` | the renders, screw maps, exploded view and screw chart, `renders/MkIII_Rev4_Assembly.glb`, and the complete collective in [`../renders`](../renders): the head's printed parts from `../Head/stl`, its search hat from `../Head/Hat`, and its bought parts (board, switches, screws, wires) carried over from the collective's GLB |
+| `make_renders_r4.py` | the renders, screw maps, exploded view and screw chart, `renders/MkIII_Rev4_Assembly.glb`, and the complete collective in [`../docs`](../docs): the head's printed parts from `../Head/stl`, its search hat from `../Head/Hat`, and its bought parts (board, switches, screws, wires) carried over from the collective's GLB |
 | `mk3_rev3.py`, `mk3_pivot.py` | the shared library `mk3_rev4.py` builds on, for the strut, its collar and anchor, the balance model, the MkII knob, the chamfers, the fit parameters and the geometry helpers. Nothing in them writes files |
 | `make_renders_r3.py` | the shared render helpers `make_renders_r4.py` uses (drawing, sections, GLB loading) |
 | `source/MkII-AdjustKnob.stl` | the MkII friction knob, which the brake knob is made from |
@@ -47,7 +47,7 @@ The knob stands on top of the shell, leaning 30° forward; nothing sticks out be
 | `stl/coupons/` | the fit-test coupons |
 | `step/MkIII_Rev4_assembly.step` | the whole base |
 
-Both scripts need CadQuery; the renders also need trimesh, manifold3d, pyvista and pillow, and `../renders/make_diagrams.py`'s helpers.
+Both scripts need CadQuery; the renders also need trimesh, manifold3d, pyvista and pillow, and `../docs/make_diagrams.py`'s helpers.
 
 ## Fit-test coupons
 

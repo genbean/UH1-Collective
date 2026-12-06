@@ -40,9 +40,9 @@ CLR = 0.2                       # added to switch cutouts: FDM holes print under
 WALL = 2.5
 PANEL_T = 2.5                   # panels are the same thickness as the MkII face
 ENGRAVE = 0.6                   # label depth
-# Routed Gothic Narrow (Darren Embry, SIL Open Font License 1.1, bundled in ../fonts): a digitized Leroy lettering
+# Routed Gothic Narrow (Darren Embry, SIL Open Font License 1.1, bundled in fonts/): a digitized Leroy lettering
 # template, the closest free match to the engraved military lettering on the real UH-1 panels
-FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "routed-gothic", "routed-gothic-narrow.ttf")
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "routed-gothic", "routed-gothic-narrow.ttf")
 # Its strokes are 0.13 x the cap height: 0.40 mm at 3 mm and 0.31 mm at 2.3 mm, under a 0.4 mm nozzle's line, so the
 # slicer drops pieces of them. Every letter is grown this much all round (strokes 0.5-0.6 mm) and the letters are
 # spaced out by twice it, so the gaps between them stay the font's (EXT's X and T are only 0.2 mm apart).
