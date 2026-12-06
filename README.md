@@ -75,18 +75,13 @@ Each step points to the README that covers it. [`Wiring_Guide.html`](Wiring_Guid
 
 ## Status
 
-As of November 2026 the current design is **head Rev 5, base Rev 4 and HeliSR Rev 4.0**.
+**Complete.** As of December 2026 the collective is fully built and working: **head Rev 5, base Rev 4, HeliSR Rev 4.0, the AS5600 sensor boards Rev 1.0 and the SearchHat Rev 1.0**, run by HeliSR firmware 1.0.1 and HeliSR Configurator 1.1.0.
 
-- **First build:** the first collective was printed and assembled on base Rev 3. What it taught us went into base Rev 4:
-  - **Bearings:** the bearing seats fitted perfectly, and the races pressed onto the trunnions a hair too tight.
-  - **Strut:** the 45 N strut lifted the lever. Its anchor has since moved, in Rev 4.
-  - **Width:** at 130 mm, the base was wider than it needed to be.
-- **Base Rev 4:** its first frame, shell and lever were printed and assembled (2026-11-08), and the bearing coupons fitted. Since then it has changed (split lever, brake strap, covers, cable path, lever opening), checked in CAD for collisions and fits through the whole travel and the assembly order; reprint all of it but the strut collar.
-- **Head Rev 5:** designed, and checked in CAD for collisions and fits. Earlier head fits were tuned with coupons on an aluminium tube, so check them on the carbon tube.
-- **HeliSR Rev 4.0 board:** designed and checked (design rules, and every pad's net against the chips' datasheets), not built yet.
-- **Software:** the firmware and HeliSR Configurator in [`Software/`](Software/README.md) support the Rev 4.0 board, with its I²C sensors and their ranges set in the app. They are tested on the PC and a bare Pro Micro only; the Rev 4.0 sensor code against a model of the I²C switch and the AS5600. The software hasn't run on a built board with real switches and sensors.
+- **Switches:** every switch, the SEARCH CONT hat, STOP REL and the starter trigger read correctly.
+- **Axes:** the collective and the throttle both read through their AS5600s, with their ranges set in HeliSR Configurator.
+- **Software:** the firmware and HeliSR Configurator run on the built board, and the HeliSR Configurator program flashes, configures and calibrates it.
 
-Expect more changes as the build goes on.
+The files in this repository are the ones the working collective was built from.
 
 ## Credits and licence
 

@@ -40,10 +40,9 @@ The HeliSR firmware and HeliSR Configurator are free software under the **GNU Ge
 
 ## Status
 
-The firmware and app are complete and tested on a bare Pro Micro:
+**Complete and working on the built collective** (December 2026): firmware 1.0.1 and HeliSR Configurator 1.1.0 run the assembled HeliSR Rev 4.0 board, with every switch, the hat and both AS5600 axes (collective and throttle) reading correctly.
+
+Before that, they were tested on the PC and a bare Pro Micro:
 - The firmware's logic matches FreeJoy's own code on thousands of random setups.
 - Settings, flashing and the installer are tested end to end.
-
-Testing on built HeliSR boards with real switches and sensors comes next ([PLAN.md](PLAN.md), phase 6).
-
-The firmware has never run on a Rev 4.0 board, because none exists yet. Its sensor code is tested on the PC against a simulated I²C switch and AS5600s, the app's pages are tested, and the firmware has run on a bare Pro Micro (USB, settings, the sensor settings, the board check when flashing); what still needs the board is listed in [PLAN.md](PLAN.md#rev-40-support).
+- The sensor code was tested against a simulated I²C switch and AS5600s.
